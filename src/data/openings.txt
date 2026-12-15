@@ -1,0 +1,170 @@
+# ECO | Name | moves from the start | short description
+# Every line is replayed by tools/verify.js; illegal moves fail the build check.
+B00 | King's Pawn Opening | e4 | The most popular first move in chess. It frees the queen and the light-squared bishop and claims the centre at once. Fischer called it "best by test".
+A40 | Queen's Pawn Opening | d4 | The second most popular first move. The d4 pawn is defended by the queen, so 1.d4 openings tend to be more solid and strategic than 1.e4 ones.
+A10 | English Opening | c4 | A flank opening that controls d5 from the side. Often transposes to 1.d4 openings or becomes a reversed Sicilian. Botvinnik and Carlsen have used it at the top level.
+A04 | Réti Opening | Nf3 | Develops a knight and keeps every option open. Named after Richard Réti, a leader of the hypermodern school.
+A02 | Bird's Opening | f4 | Controls e5 with a pawn, aiming for a kind of reversed Dutch. Named after the 19th-century English master Henry Bird.
+A01 | Nimzo-Larsen Attack | b3 | Fianchettoes the queen's bishop at once to aim at the long diagonal. Played by Nimzowitsch and, in the 1960s and 70s, by Bent Larsen.
+A00 | Polish Opening | b4 | Also called the Sokolsky. A rare, offbeat flank move.
+A00 | Grob Opening | g4 | An eccentric first move that weakens White's own kingside. Rarely seen at master level.
+C20 | King's Pawn Game | e4 e5 | The symmetrical reply, the oldest defence of all. Both sides fight for the centre and open lines for their pieces.
+C20 | Wayward Queen Attack | e4 e5 Qh5 | An early queen sortie aiming at f7 and e5. Easy to meet with ...Nc6, ...g6 and ...Nf6, gaining time against the queen.
+C23 | Bishop's Opening | e4 e5 Bc4 | Aims at f7 at once and keeps the f-pawn free. Often transposes to the Italian Game or the Vienna.
+C25 | Vienna Game | e4 e5 Nc3 | Develops the queen's knight first, keeping f2-f4 in reserve.
+C29 | Vienna Gambit | e4 e5 Nc3 Nf6 f4 | The Vienna with a King's Gambit twist: White offers the f-pawn to open the f-file.
+C21 | Danish Gambit | e4 e5 d4 exd4 c3 | White offers one or even two pawns for rapid development and two bishops raking Black's kingside.
+C22 | Centre Game | e4 e5 d4 exd4 Qxd4 | White recaptures with the queen, which then gets chased by ...Nc6. Rare at top level.
+C30 | King's Gambit | e4 e5 f4 | The great romantic opening: White offers a pawn to open the f-file and build a big centre. Dominant in the 19th century.
+C33 | King's Gambit Accepted | e4 e5 f4 exf4 | Black takes the pawn and often tries to hold it with ...g5. Sharp, open play.
+C39 | King's Gambit: Kieseritzky Gambit | e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 | White undermines the g-pawn chain at once. Spassky beat Fischer with a related line at Mar del Plata in 1960.
+C30 | King's Gambit Declined: Classical | e4 e5 f4 Bc5 | Black declines and puts a bishop on the g1-a7 diagonal, making it harder for White to castle.
+C31 | Falkbeer Countergambit | e4 e5 f4 d5 | Black strikes back in the centre instead of taking the pawn.
+C40 | Latvian Gambit | e4 e5 Nf3 f5 | A risky counter-gambit: Black offers the f-pawn on move two. Objectively dubious but full of traps.
+C40 | Elephant Gambit | e4 e5 Nf3 d5 | An aggressive but unsound counterstrike in the centre.
+C40 | Damiano Defence | e4 e5 Nf3 f6 | Defends e5 with a pawn but weakens the king badly. Refuted by 3.Nxe5!, as Damiano himself showed in 1512.
+C41 | Philidor Defence | e4 e5 Nf3 d6 | Solid but somewhat passive: Black keeps a firm pawn on e5. Recommended by Philidor in the 18th century.
+C42 | Petrov's Defence | e4 e5 Nf3 Nf6 | Black counterattacks e4 instead of defending e5. Very solid and drawish at top level; a favourite of Karpov and Kramnik.
+C42 | Petrov: Classical Attack | e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 | The main line: Black must not copy White blindly (3...Nxe4? 4.Qe2!), but with 3...d6 first he can take on e4.
+C44 | Ponziani Opening | e4 e5 Nf3 Nc6 c3 | Prepares d4 with a pawn. An old opening that occasionally reappears as a surprise weapon.
+C44 | Scotch Gambit | e4 e5 Nf3 Nc6 d4 exd4 Bc4 | White develops instead of recapturing, aiming at f7 and offering a pawn.
+C45 | Scotch Game | e4 e5 Nf3 Nc6 d4 exd4 Nxd4 | White opens the centre at once. Revived by Kasparov in the 1990s.
+C45 | Scotch: Mieses Variation | e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 | White gains space with e5; Black gets the bishop pair and central pawns in return.
+C46 | Three Knights Game | e4 e5 Nf3 Nc6 Nc3 | White develops the second knight before deciding on a plan.
+C47 | Four Knights Game | e4 e5 Nf3 Nc6 Nc3 Nf6 | Symmetrical development. Classical and solid.
+C47 | Four Knights: Scotch Variation | e4 e5 Nf3 Nc6 Nc3 Nf6 d4 | White opens the centre at once.
+C48 | Four Knights: Spanish Variation | e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 | A Ruy Lopez with both knights out. Rubinstein's ...Nd4 is a well-known reply.
+C50 | Italian Game | e4 e5 Nf3 Nc6 Bc4 | The bishop aims at f7. One of the oldest openings, analysed by Greco in the 1620s.
+C50 | Hungarian Defence | e4 e5 Nf3 Nc6 Bc4 Be7 | A quiet, solid reply that avoids the sharp lines of the Italian.
+C50 | Giuoco Piano | e4 e5 Nf3 Nc6 Bc4 Bc5 | "The quiet game" in Italian. Both bishops face f7 and f2.
+C50 | Giuoco Pianissimo | e4 e5 Nf3 Nc6 Bc4 Bc5 d3 | The modern slow Italian: White plays d3, c3 and manoeuvres. Very popular among grandmasters today.
+C53 | Giuoco Piano: Main Line | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 | White prepares d4 to build a full pawn centre.
+C51 | Evans Gambit | e4 e5 Nf3 Nc6 Bc4 Bc5 b4 | A pawn for time: if ...Bxb4, c3 and d4 follow with gain of tempo. Invented by Captain William Evans in the 1820s; Kasparov revived it in 1995.
+C52 | Evans Gambit Accepted | e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 | Black keeps the pawn; White builds a big centre with d4 and attacks.
+C55 | Two Knights Defence | e4 e5 Nf3 Nc6 Bc4 Nf6 | Black counterattacks e4 and invites 4.Ng5, accepting sharp play.
+C57 | Two Knights: Traxler Counterattack | e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Bc5 | Black ignores the threat to f7 and counterattacks f2. Wild and double-edged.
+C58 | Two Knights: Main Line | e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 | Black gives a pawn but chases the bishop and gains time. The soundest answer to 4.Ng5.
+C57 | Two Knights: Fried Liver Attack | e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 | The knight sacrifice drags Black's king into the open. 5...Nxd5 is risky for Black.
+C60 | Ruy Lopez | e4 e5 Nf3 Nc6 Bb5 | The Spanish Opening, named after the 16th-century priest Ruy López de Segura. The bishop pressures the knight that defends e5. One of the richest openings in chess.
+C62 | Ruy Lopez: Old Steinitz Defence | e4 e5 Nf3 Nc6 Bb5 d6 | Solid but passive: Black holds e5 with a pawn.
+C63 | Ruy Lopez: Schliemann Gambit | e4 e5 Nf3 Nc6 Bb5 f5 | A King's Gambit with colours reversed and an extra tempo for White. Very sharp.
+C64 | Ruy Lopez: Classical Defence | e4 e5 Nf3 Nc6 Bb5 Bc5 | Black develops the bishop actively to c5.
+C65 | Ruy Lopez: Berlin Defence | e4 e5 Nf3 Nc6 Bb5 Nf6 | Black counterattacks e4. Kramnik made it famous in 2000 by using it to take Kasparov's title.
+C67 | Ruy Lopez: Berlin Wall | e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 | The queenless "Berlin endgame". Black has lost castling but has the bishop pair and an unbreakable position.
+C68 | Ruy Lopez: Exchange Variation | e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 | White gives up the bishop to damage Black's pawns, aiming for an endgame with a healthy kingside majority. A Fischer favourite.
+C70 | Ruy Lopez: Morphy Defence | e4 e5 Nf3 Nc6 Bb5 a6 Ba4 | The main line: Black asks the bishop at once, and keeps ...b5 in reserve.
+C78 | Ruy Lopez: Archangel | e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O b5 Bb3 Bb7 | Black puts the bishop on the long diagonal aiming at e4. Modern and active.
+C80 | Ruy Lopez: Open Variation | e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 | Black takes the e4 pawn and gets active piece play. Korchnoi's favourite.
+C84 | Ruy Lopez: Closed | e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 | The main line of the main line: slow manoeuvring, central tension, and long strategic fights.
+C90 | Ruy Lopez: Closed, Main Line | e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O | The tabiya of the Closed Ruy, reached in thousands of grandmaster games.
+C92 | Ruy Lopez: Zaitsev System | e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 | Pressure on e4. Karpov's main weapon against Kasparov in their matches.
+C95 | Ruy Lopez: Breyer Variation | e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 | The knight retreats to re-route via d7. Spassky's favourite.
+C96 | Ruy Lopez: Chigorin Variation | e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 | The classical treatment: chase the bishop and gain queenside space.
+C89 | Ruy Lopez: Marshall Attack | e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 | Black sacrifices a pawn for a fierce kingside attack. Frank Marshall unveiled it against Capablanca in 1918.
+B01 | Scandinavian Defence | e4 d5 | Black challenges e4 at once. The queen usually recaptures and has to retreat, but Black's position is solid.
+B01 | Scandinavian: Main Line | e4 d5 exd5 Qxd5 Nc3 Qa5 | The queen steps to a5, pinning the knight along the diagonal.
+B01 | Scandinavian: 3...Qd6 | e4 d5 exd5 Qxd5 Nc3 Qd6 | A modern, flexible queen retreat.
+B01 | Scandinavian: Modern Variation | e4 d5 exd5 Nf6 | Black delays the recapture to develop first.
+B02 | Alekhine's Defence | e4 Nf6 | A provocation: Black invites White's pawns forward to attack them later. Alekhine introduced it in 1921.
+B03 | Alekhine: Four Pawns Attack | e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 f4 | White grabs maximum space. Black must strike at the pawns before they suffocate him.
+B04 | Alekhine: Modern Variation | e4 Nf6 e5 Nd5 d4 d6 Nf3 | The calm, modern approach: develop and keep a small space advantage.
+B06 | Modern Defence | e4 g6 | Black fianchettoes and lets White build a centre, planning to attack it later.
+B07 | Pirc Defence | e4 d6 d4 Nf6 Nc3 g6 | A hypermodern defence: the bishop on g7 eyes the centre from a distance.
+B09 | Pirc: Austrian Attack | e4 d6 d4 Nf6 Nc3 g6 f4 | White builds a big pawn centre and aims for e5.
+B00 | Nimzowitsch Defence | e4 Nc6 | An unusual knight move pressuring d4. Typically Nimzowitsch.
+B00 | Owen's Defence | e4 b6 | Black fianchettoes the queen's bishop at once.
+B10 | Caro-Kann Defence | e4 c6 | Prepares ...d5 with a pawn on c6, keeping the light-squared bishop free. Solid and reliable; Capablanca, Botvinnik and Karpov all played it.
+B12 | Caro-Kann: Advance Variation | e4 c6 d4 d5 e5 | White gains space; Black develops the bishop to f5 before playing ...e6.
+B13 | Caro-Kann: Exchange Variation | e4 c6 d4 d5 exd5 cxd5 | Symmetrical pawns; a quiet positional fight.
+B14 | Caro-Kann: Panov Attack | e4 c6 d4 d5 exd5 cxd5 c4 | White accepts an isolated d-pawn for active piece play.
+B15 | Caro-Kann: Main Line | e4 c6 d4 d5 Nc3 dxe4 Nxe4 | Black gives up the centre to develop smoothly.
+B17 | Caro-Kann: Karpov Variation | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 | Black prepares ...Ngf6 without allowing a doubled f-pawn. Karpov's choice.
+B18 | Caro-Kann: Classical Variation | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 | The bishop comes out with tempo on the knight. Solid and classical.
+B20 | Sicilian Defence | e4 c5 | The most popular and most successful reply to 1.e4. Black fights for d4 from the side, creating an unbalanced position.
+B22 | Sicilian: Alapin Variation | e4 c5 c3 | White prepares d4 with a pawn, avoiding the main lines.
+B21 | Sicilian: Smith-Morra Gambit | e4 c5 d4 cxd4 c3 | White sacrifices a pawn for fast development and open lines.
+B23 | Sicilian: Closed | e4 c5 Nc3 | White avoids opening the centre and often plays for a kingside attack with g3, Bg2, f4.
+B23 | Sicilian: Grand Prix Attack | e4 c5 Nc3 Nc6 f4 | An aggressive system aiming for f5 and a kingside attack.
+B27 | Sicilian: Hyperaccelerated Dragon | e4 c5 Nf3 g6 | Black fianchettoes at once.
+B29 | Sicilian: Nimzowitsch Variation | e4 c5 Nf3 Nf6 | Black invites e5. Provocative and rare.
+B30 | Sicilian: Rossolimo Variation | e4 c5 Nf3 Nc6 Bb5 | White pins the knight and avoids the Open Sicilian. Popular at elite level.
+B32 | Sicilian: Open, 2...Nc6 | e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 | The Open Sicilian with ...Nc6.
+B33 | Sicilian: Sveshnikov Variation | e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 | Black accepts a hole on d5 and a backward d-pawn in exchange for activity. Kramnik and Carlsen have both relied on it.
+B35 | Sicilian: Accelerated Dragon | e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 | Black fianchettoes before playing ...d6, keeping ...d5 in one move.
+B40 | Sicilian: 2...e6 | e4 c5 Nf3 e6 | A flexible move order leading to the Kan, Taimanov or Scheveningen.
+B41 | Sicilian: Kan Variation | e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 | Ultra-flexible: Black delays developing the pieces.
+B44 | Sicilian: Taimanov Variation | e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 | Named after Mark Taimanov, a grandmaster who was also a concert pianist.
+B50 | Sicilian: 2...d6 | e4 c5 Nf3 d6 | The most common route to the Najdorf, Dragon and Scheveningen.
+B51 | Sicilian: Moscow Variation | e4 c5 Nf3 d6 Bb5+ | White trades the light-squared bishop and avoids the main lines.
+B54 | Sicilian: Open, 2...d6 | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 | The starting point of the great Open Sicilian systems.
+B60 | Sicilian: Richter-Rauzer Attack | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Bg5 | White pins the f6 knight and often castles queenside.
+B70 | Sicilian: Dragon Variation | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 | The g7 bishop breathes fire down the long diagonal, like a dragon. The pawn chain is said to resemble the constellation Draco.
+B76 | Sicilian: Dragon, Yugoslav Attack | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 | Opposite-side castling and a race of attacks: White goes h4-h5 against the black king, Black attacks on the c-file.
+B80 | Sicilian: Scheveningen Variation | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 | A small but solid centre with pawns on d6 and e6. Kasparov's favourite for years.
+B90 | Sicilian: Najdorf Variation | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 | The most famous of all Sicilians: the quiet ...a6 keeps every option open. Fischer and Kasparov both made it their main weapon.
+B90 | Najdorf: English Attack | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 | White plans f3, Qd2, castles long and storms with g4. Developed by English grandmasters in the 1980s.
+B92 | Najdorf: Opocensky Variation | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e5 | A quieter positional line.
+B94 | Najdorf: 6.Bg5 | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 | The most aggressive classical reply, pinning the knight.
+B97 | Najdorf: Poisoned Pawn Variation | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Qb6 | Black grabs the b2 pawn at great risk. Fischer's favourite, and still one of the most analysed lines in chess.
+C00 | French Defence | e4 e6 | Black prepares ...d5 with a pawn on e6. Solid but slightly cramped; the light-squared bishop is the "French problem bishop".
+C01 | French: Exchange Variation | e4 e6 d4 d5 exd5 exd5 | Symmetrical and often drawish, but full of play if either side wants it.
+C02 | French: Advance Variation | e4 e6 d4 d5 e5 | White locks the centre. Black attacks the pawn chain at its base with ...c5.
+C03 | French: Tarrasch Variation | e4 e6 d4 d5 Nd2 | The knight avoids the Winawer pin. Often leads to isolated-pawn positions.
+C10 | French: Rubinstein Variation | e4 e6 d4 d5 Nc3 dxe4 | Black releases the centre to free his pieces.
+C11 | French: Classical Variation | e4 e6 d4 d5 Nc3 Nf6 | Black develops and invites e5.
+C15 | French: Winawer Variation | e4 e6 d4 d5 Nc3 Bb4 | Black pins the knight. Sharp and strategically complex.
+C18 | French: Winawer, Main Line | e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 | White gets the bishop pair and doubled pawns; Black gets a solid structure and play against the weak pawns.
+D00 | Queen's Pawn Game | d4 d5 | The symmetrical reply to 1.d4.
+D00 | Blackmar-Diemer Gambit | d4 d5 e4 | A romantic pawn sacrifice for quick development.
+D02 | London System | d4 d5 Nf3 Nf6 Bf4 | A solid, easy-to-learn system: Bf4, e3, c3, Nbd2, Bd3. Popular at every level, including among elite players.
+D04 | Colle System | d4 d5 Nf3 Nf6 e3 | A quiet setup aiming for e4 later, often with a kingside attack.
+A45 | Indian Game | d4 Nf6 | The gateway to the "Indian" defences, in which Black controls the centre with pieces before occupying it.
+A45 | Trompowsky Attack | d4 Nf6 Bg5 | White threatens to double Black's pawns at once.
+A46 | Torre Attack | d4 Nf6 Nf3 e6 Bg5 | Named after Carlos Torre, who used it in his famous win against Lasker in 1925.
+D06 | Queen's Gambit | d4 d5 c4 | White offers the c-pawn to deflect Black's d-pawn from the centre. Not a true gambit: the pawn can usually be regained.
+D07 | Queen's Gambit: Chigorin Defence | d4 d5 c4 Nc6 | Black develops actively at the cost of the solid centre. Mikhail Chigorin's idea.
+D08 | Albin Countergambit | d4 d5 c4 e5 | A sharp reply that contains the famous Lasker Trap.
+D10 | Slav Defence | d4 d5 c4 c6 | Black defends d5 with a pawn and keeps the light-squared bishop free. Extremely solid.
+D15 | Slav: Main Line | d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 | Black takes the pawn and tries to hold it with ...b5 or develop with ...Bf5.
+D43 | Semi-Slav Defence | d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 | A combination of the Slav and the Queen's Gambit Declined. Leads to some of the sharpest lines in all of chess.
+D44 | Semi-Slav: Botvinnik System | d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 Bg5 dxc4 | Ferociously complicated: both sides sacrifice material.
+D47 | Semi-Slav: Meran Variation | d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5 | Black gains queenside space with tempo. Named after the 1924 tournament at Meran.
+D20 | Queen's Gambit Accepted | d4 d5 c4 dxc4 | Black takes the pawn but does not try to keep it, aiming for free development and ...c5.
+D30 | Queen's Gambit Declined | d4 d5 c4 e6 | The classical defence: solid, a little passive, and very hard to break down.
+D32 | Tarrasch Defence | d4 d5 c4 e6 Nc3 c5 | Black accepts an isolated d-pawn for free piece play. Siegbert Tarrasch swore by it.
+D35 | QGD: Exchange Variation | d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 | Creates the Carlsbad structure, famous for White's minority attack.
+D52 | QGD: Cambridge Springs | d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 e3 c6 Nf3 Qa5 | Black's queen pins the c3 knight and eyes the g5 bishop. Named after a 1904 tournament in Pennsylvania.
+D58 | QGD: Tartakower Variation | d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6 | One of the most respected defences: the bishop goes to b7.
+D63 | QGD: Orthodox Defence | d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 | The old main line, played dozens of times in the 1927 Capablanca–Alekhine match.
+E01 | Catalan Opening | d4 Nf6 c4 e6 g3 d5 Bg2 | A Queen's Gambit with a fianchettoed bishop aimed at the queenside. Kramnik's great weapon.
+E11 | Bogo-Indian Defence | d4 Nf6 c4 e6 Nf3 Bb4+ | A quiet relative of the Nimzo-Indian, named after Efim Bogoljubov.
+E12 | Queen's Indian Defence | d4 Nf6 c4 e6 Nf3 b6 | Black controls e4 with the bishop from b7. Solid and positional.
+E20 | Nimzo-Indian Defence | d4 Nf6 c4 e6 Nc3 Bb4 | Black pins the knight to stop e4 and is often ready to give the bishop for the knight. One of the most respected defences in chess, devised by Nimzowitsch.
+E24 | Nimzo-Indian: Sämisch Variation | d4 Nf6 c4 e6 Nc3 Bb4 a3 | White forces the bishop for knight trade at once and accepts doubled c-pawns for the bishop pair.
+E32 | Nimzo-Indian: Classical Variation | d4 Nf6 c4 e6 Nc3 Bb4 Qc2 | The queen recaptures on c3 if needed, avoiding doubled pawns.
+E41 | Nimzo-Indian: Rubinstein Variation | d4 Nf6 c4 e6 Nc3 Bb4 e3 | Quiet, flexible development.
+E60 | King's Indian Defence | d4 Nf6 c4 g6 | Black lets White build a big centre and counterattacks it later. Fischer, Kasparov and Bronstein all played it.
+E62 | King's Indian: Fianchetto Variation | d4 Nf6 c4 g6 Nf3 Bg7 g3 | White mirrors Black's fianchetto. Positional and safe.
+E70 | King's Indian: Main Setup | d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 | White has the classical centre; Black's g7 bishop waits.
+E76 | King's Indian: Four Pawns Attack | d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 | Maximum space. If Black can undermine it, the pawns become targets.
+E80 | King's Indian: Sämisch Variation | d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 | White supports e4, prepares Be3 and Qd2, and may castle queenside to attack.
+E92 | King's Indian: Classical Variation | d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 | Black strikes at the centre with ...e5.
+E97 | King's Indian: Mar del Plata Variation | d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 | The centre locks. White attacks on the queenside, Black throws everything at the king with ...f5-f4-g5. A race.
+D70 | Grünfeld Defence | d4 Nf6 c4 g6 Nc3 d5 | Black lets White build a big centre, then attacks it with pieces and ...c5. A favourite of Fischer and Kasparov.
+D85 | Grünfeld: Exchange Variation | d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 | White has the big centre; Black targets d4 with the bishop, ...c5 and ...Nc6.
+A43 | Old Benoni | d4 c5 | An immediate strike at d4.
+A56 | Benoni Defence | d4 Nf6 c4 c5 | Black invites d5, creating an unbalanced pawn structure.
+A60 | Modern Benoni | d4 Nf6 c4 c5 d5 e6 | Black gets a queenside majority and a dynamic g7 bishop; White has a central majority. Tal played it with great success.
+A57 | Benko Gambit | d4 Nf6 c4 c5 d5 b5 | Black sacrifices a pawn for long-term pressure on the a- and b-files. Popularised by Pal Benko.
+A53 | Old Indian Defence | d4 Nf6 c4 d6 | A solid, slightly passive setup with ...e5.
+A51 | Budapest Gambit | d4 Nf6 c4 e5 | A sharp counter-gambit: Black gives up the e-pawn to attack it back.
+A80 | Dutch Defence | d4 f5 | Black fights for e4 with the f-pawn, aiming for kingside play. Unbalanced and ambitious.
+A83 | Dutch: Staunton Gambit | d4 f5 e4 | White offers the e-pawn to open lines against Black's king.
+A87 | Dutch: Leningrad Variation | d4 f5 c4 Nf6 g3 g6 | Black combines the Dutch with a King's Indian fianchetto.
+A90 | Dutch: Stonewall Variation | d4 f5 c4 Nf6 g3 e6 Bg2 d5 | Pawns on c6, d5, e6 and f5 form a wall, with a firm grip on e4. The dark squares become the weakness.
+A07 | King's Indian Attack | Nf3 d5 g3 | White's setup: Nf3, g3, Bg2, O-O, d3, e4. Fischer used it often early in his career.
+A09 | Réti Opening: Main Line | Nf3 d5 c4 | White attacks d5 from the side in the hypermodern style.
+A15 | English: Anglo-Indian Defence | c4 Nf6 | A flexible reply.
+A20 | English: King's English | c4 e5 | A reversed Sicilian with an extra tempo for White.
+A25 | English: Closed | c4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 | Both sides fianchetto. Slow manoeuvring. Botvinnik's structure is a famous plan here.
+A30 | English: Symmetrical Variation | c4 c5 | Black mirrors White.

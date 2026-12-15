@@ -1,0 +1,22 @@
+[
+  {"id": "m01-pieces", "level": 1, "icon": "p", "title": "The board and the pieces", "blurb": "Coordinates, and how each of the six pieces moves, with drills for every one."},
+  {"id": "m02-rules", "level": 1, "icon": "k", "title": "Check, mate and the special rules", "blurb": "Check, checkmate, stalemate, castling, en passant, promotion, draws and notation."},
+  {"id": "m03-first-wins", "level": 1, "icon": "q", "title": "Your first wins", "blurb": "Piece values, safe and hanging pieces, the basic checkmates and how to choose a move."},
+  {"id": "m04-opening-basics", "level": 2, "icon": "n", "title": "Opening principles", "blurb": "Centre, development and king safety, the classic traps, and Morphy's Opera Game."},
+  {"id": "m05-tactics-1", "level": 2, "icon": "n", "title": "Tactics I: the basic weapons", "blurb": "Forks, pins, skewers, discovered and double checks, and removing the defender."},
+  {"id": "m06-mates", "level": 2, "icon": "q", "title": "Checkmate patterns", "blurb": "Back rank, smothered, Anastasia, Arabian, Boden and a dozen more named mates."},
+  {"id": "m07-tactics-2", "level": 3, "icon": "b", "title": "Tactics II: combinations", "blurb": "Deflection, decoy, overloading, interference, in-between moves, x-rays and clearance."},
+  {"id": "m08-open-games", "level": 3, "icon": "b", "title": "1.e4 e5: the open games", "blurb": "Italian, Evans Gambit, Two Knights, Ruy Lopez, Scotch, King's Gambit and friends."},
+  {"id": "m09-e4-defences", "level": 3, "icon": "n", "title": "Answering 1.e4 differently", "blurb": "The Sicilian, French, Caro-Kann, Pirc, Alekhine and Scandinavian."},
+  {"id": "m10-d4-flank", "level": 3, "icon": "r", "title": "Queen's pawn and flank openings", "blurb": "Queen's Gambit, Nimzo-Indian, King's Indian, Grünfeld, Dutch, London, English, Réti."},
+  {"id": "m11-pieces", "level": 4, "icon": "n", "title": "Piece theory", "blurb": "Outposts, good and bad bishops, rooks on open files, the active king, the exchange sacrifice."},
+  {"id": "m12-pawns", "level": 4, "icon": "p", "title": "Pawn structure", "blurb": "Isolated, doubled, backward, passed and hanging pawns; chains, majorities and the minority attack."},
+  {"id": "m13-strategy", "level": 4, "icon": "r", "title": "Positional play and planning", "blurb": "Steinitz's laws, weak squares, space, prophylaxis, two weaknesses and how to make a plan."},
+  {"id": "m14-attack", "level": 5, "icon": "q", "title": "Attacking the king", "blurb": "The Greek gift, pawn storms, sacrifices on f7 and g7, king hunts and the art of defence."},
+  {"id": "m15-calculation", "level": 5, "icon": "b", "title": "Calculation and visualization", "blurb": "Candidate moves, forcing lines, quiet moves, blunder checks and seeing the board in your head."},
+  {"id": "m16-endgame-kp", "level": 5, "icon": "k", "title": "Endgames I: kings and pawns", "blurb": "The square, opposition, key squares, triangulation, breakthroughs and Réti's miracle."},
+  {"id": "m17-endgame-pieces", "level": 5, "icon": "r", "title": "Endgames II: rooks, minors and fortresses", "blurb": "Lucena, Philidor, active rooks, bishops against knights, fortresses and the Saavedra position."},
+  {"id": "m18-history", "level": 6, "icon": "k", "title": "The story of chess", "blurb": "From chaturanga to AlphaZero: the eras, the champions and the machines."},
+  {"id": "m19-immortals", "level": 6, "icon": "q", "title": "Immortal games", "blurb": "Thirteen of the most famous games ever played. Step through them, or guess every move."},
+  {"id": "m20-mastery", "level": 6, "icon": "k", "title": "Thinking like a grandmaster", "blurb": "Evaluation, intuition, practical decisions, psychology, how to study, and a final exam."}
+]

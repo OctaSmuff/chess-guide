@@ -1,0 +1,172 @@
+// Verify every chess position, line and puzzle in the built guide.
+//   node tools/verify.js            (run after python tools/build.py)
+//   node tools/verify.js --fresh    (ignore the cache of engine checks)
+// Errors (illegal moves, bad FENs, mates that are not mates) fail the run.
+// Warnings flag puzzles where the engine prefers a different first move: read them and decide.
+const fs = require('fs');
+const path = require('path');
+const { Chess, validateFen } = require('../src/scripts/chess-core.js');
+
+const OUT = path.join(__dirname, 'out');
+const data = JSON.parse(fs.readFileSync(path.join(OUT, 'guide.json'), 'utf8'));
+const cacheFile = path.join(OUT, 'verify-cache.json');
+const fresh = process.argv.includes('--fresh');
+const cache = !fresh && fs.existsSync(cacheFile) ? JSON.parse(fs.readFileSync(cacheFile, 'utf8')) : {};
+const only = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7);
+const errors = [], warnings = [], info = [];
+const SQ = /^[a-h][1-8]$/;
+
+function strip(s) { return String(s).replace(/[+#!?=]/g, '').replace(/0/g, 'O'); }
+function mk(fen, lenient) {
+  const err = validateFen(fen, lenient);
+  if (err) throw new Error('bad FEN ' + fen + ': ' + err);
+  return new Chess(fen, { lenient });
+}
+function play(c, moves, where) {
+  for (const m of moves) {
+    const mo = c.move(m);
+    if (!mo) throw new Error(where + ': illegal move ' + m + ' in ' + c.fen());
+  }
+}
+function questPar(fen) {
+  const c = new Chess(fen, { lenient: true });
+  let start = null; const pawns = [], guards = {};
+  for (let i = 0; i < 64; i++) {
+    const p = c.get(i); if (!p) continue;
+    const n = 'abcdefgh'[i & 7] + ((i >> 3) + 1);
+    if (p.color === 'w') { if (start) throw new Error('quest with two white pieces'); start = { sq: n, type: p.type }; }
+    else if (p.type === 'p') pawns.push(n);
+    else c.controlled(n).forEach(s => { guards[s] = 1; });
+  }
+  if (!start) throw new Error('quest without a white piece');
+  const pidx = {}; pawns.forEach((s, i) => { pidx[s] = i; });
+  const full = (1 << pawns.length) - 1;
+  const key = (sq, mask) => sq + ':' + mask;
+  const seen = new Set([key(start.sq, 0)]);
+  let frontier = [[start.sq, 0]], depth = 0;
+  while (frontier.length && depth < 60) {
+    depth++;
+    const next = [];
+    for (const [sq, mask] of frontier) {
+      // rebuild board for this state
+      const b = new Chess('8/8/8/8/8/8/8/8 w - - 0 1', { lenient: true });
+      b.put(sq, { type: start.type, color: 'w' });
+      pawns.forEach((s, i) => { if (!(mask & (1 << i))) b.put(s, { type: 'p', color: 'b' }); });
+      for (let i = 0; i < 64; i++) { const p = c.get(i); if (p && p.color === 'b' && p.type !== 'p') b.put(i === undefined ? null : 'abcdefgh'[i & 7] + ((i >> 3) + 1), p); }
+      b.setTurn('w');
+      for (const m of b.moves({ square: sq })) {
+        const occ = b.get(m.to);
+        if (occ && occ.type !== 'p') continue;
+        if (guards[m.to]) continue;
+        const nm = pidx[m.to] !== undefined && occ ? mask | (1 << pidx[m.to]) : mask;
+        if (nm === full) return depth;
+        const k = key(m.to, nm);
+        if (!seen.has(k)) { seen.add(k); next.push([m.to, nm]); }
+      }
+    }
+    frontier = next;
+  }
+  return -1;
+}
+
+let engineChecks = 0;
+for (const w of data.widgets) {
+  const c = w.cfg, where = w.where + ' [' + w.type + (c.id ? ' ' + c.id : '') + ']';
+  if (only && !where.includes(only)) continue;
+  try {
+    if (w.type === 'view') {
+      const g = mk(c.fen, c.lenient); if (c.moves) play(g, c.moves, where);
+      (c.arrows || []).forEach(a => { if (!/^[a-h][1-8][a-h][1-8](:\w+)?$/.test(a)) errors.push(where + ': bad arrow ' + a); });
+      Object.keys(c.marks || {}).forEach(s => { if (!SQ.test(s)) errors.push(where + ': bad mark ' + s); });
+    } else if (w.type === 'line') {
+      const g = mk(c.fen || 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1');
+      play(g, c.moves.map(m => m.san), where);
+      c.moves.forEach(m => { (m.a || []).forEach(a => { if (!/^[a-h][1-8][a-h][1-8](:\w+)?$/.test(a)) errors.push(where + ': bad arrow ' + a); }); });
+      const last = c.moves[c.moves.length - 1];
+      if (last && /#/.test(last.san) && !g.isCheckmate()) errors.push(where + ': last move marked # but no mate');
+      if (g.isCheckmate() && c.result && c.result !== g.result()) errors.push(where + ': result ' + c.result + ' but board says ' + g.result());
+      if (c.guess && !['w', 'b'].includes(c.guess)) errors.push(where + ': guess must be w or b');
+    } else if (w.type === 'puzzle') {
+      const g = mk(c.fen);
+      if (!c.solution.length) throw new Error(where + ': empty solution');
+      const key = JSON.stringify([c.fen, c.solution, c.mate || 0]);
+      play(g, c.solution, where);
+      if (c.mate) {
+        if (c.solution.length !== 2 * c.mate - 1) errors.push(where + ': mate in ' + c.mate + ' needs ' + (2 * c.mate - 1) + ' plies, has ' + c.solution.length);
+        if (!g.isCheckmate()) errors.push(where + ': solution does not end in mate');
+        if (cache[key] === undefined) {
+          const s = mk(c.fen); engineChecks++;
+          for (let n = 1; n < c.mate; n++) { const r = s.mateIn(n, 2e6); if (r && r !== -1) { warnings.push(where + ': there is a faster mate in ' + n + ' (' + r + ')'); break; } }
+          const all = s.mateMoves(c.mate, 2e6);
+          if (all === null) cache[key] = { note: 'mate search budget exceeded' };
+          else {
+            if (!all.some(m => strip(m) === strip(c.solution[0]))) errors.push(where + ': ' + c.solution[0] + ' is not a mate in ' + c.mate + ' (engine: ' + all.join(' ') + ')');
+            cache[key] = { alts: all.filter(m => strip(m) !== strip(c.solution[0])) };
+          }
+        }
+        if (cache[key].alts && cache[key].alts.length) info.push(where + ': other mating first moves are accepted too: ' + cache[key].alts.join(' '));
+      } else if ((c.themes || []).includes('rules')) {
+        // rule demonstrations: the move only has to be legal
+      } else {
+        if (cache[key] === undefined) {
+          const s = mk(c.fen); engineChecks++;
+          const r = s.think({ timeMs: 2500, analyse: true });
+          const t = mk(c.fen); t.move(c.solution[0]);
+          const r2 = t.think({ timeMs: 1500, analyse: true });
+          const side = s.turn() === 'w' ? 1 : -1;
+          cache[key] = { best: r.san, bestScore: r.mate ? 'M' + r.mate : r.score, solScore: r2 ? (r2.mate ? 'M' + r2.mate : r2.score) : (t.isCheckmate() ? 'mate' : 'draw'), side };
+        }
+        const k = cache[key];
+        const solOk = k.solScore === 'mate' || (typeof k.solScore === 'string' && k.solScore.startsWith('M') && Number(k.solScore.slice(1)) * k.side > 0) || (typeof k.solScore === "number" && k.solScore * k.side >= 80);
+        const goal = String(c.goal || '').toLowerCase();
+        const drawGoal = /draw|hold|save|stop|defend|meet|escape/.test(goal) || (c.themes || []).some(t => ['defence', 'development', 'opening'].includes(t));
+        const historic = (c.themes || []).includes('famous-game');
+        if (historic) info.push(where + ': historic move ' + c.solution[0] + ' (engine at this depth prefers ' + k.best + ')');
+        else if (strip(k.best) !== strip(c.solution[0]) && !(c.alts || []).some(a => strip(a) === strip(k.best)))
+          warnings.push(where + ': engine prefers ' + k.best + ' (' + k.bestScore + ') over ' + c.solution[0] + ' (' + k.solScore + ')  fen ' + c.fen);
+        if (!solOk && !drawGoal && !historic) warnings.push(where + ': solution ' + c.solution[0] + ' only scores ' + k.solScore + ' for the solver  fen ' + c.fen);
+      }
+      if (!c.rating) warnings.push(where + ': no rating');
+    } else if (w.type === 'recall') {
+      mk(c.fen, true);
+    } else if (w.type === 'sandbox') {
+      mk(c.fen);
+    } else if (w.type === 'play') {
+      const g = mk(c.fen);
+      if (c.side && g.turn() !== c.side && !c.fen.includes(' ' + c.side + ' ')) info.push(where + ': computer moves first');
+    } else if (w.type === 'quest') {
+      const par = questPar(c.fen);
+      if (par < 0) errors.push(where + ': quest cannot be completed');
+      else if (c.par && c.par !== par) errors.push(where + ': par is ' + par + ', not ' + c.par);
+      else if (!c.par) errors.push(where + ': add "par: ' + par + '"');
+    } else if (w.type === 'attacks') {
+      const g = mk(c.fen, true); if (!g.get(c.square)) errors.push(where + ': no piece on ' + c.square);
+    } else if (w.type === 'pick') {
+      mk(c.fen, true);
+      if (!c.answer.length || c.answer.some(s => !SQ.test(s))) errors.push(where + ': bad answer squares ' + c.answer.join(' '));
+      (c.arrows || []).forEach(a => { if (!/^[a-h][1-8][a-h][1-8](:\w+)?$/.test(a)) errors.push(where + ': bad arrow ' + a); });
+    } else if (w.type === 'quiz') {
+      if (c.fen) mk(c.fen, true);
+    } else if (w.type === 'explorer') {
+      if (c.moves) play(new Chess(), c.moves.split(/\s+/).filter(Boolean), where);
+    }
+  } catch (e) { errors.push(where + ': ' + e.message); }
+}
+
+const seenLines = {};
+for (const o of data.openings) {
+  try {
+    const g = new Chess(); play(g, o.m.split(/\s+/).filter(Boolean), 'opening ' + o.n);
+    const k = g.history().join(' ');
+    if (seenLines[k]) warnings.push('opening line repeated: ' + o.n + ' / ' + seenLines[k]);
+    seenLines[k] = o.n;
+  } catch (e) { errors.push(e.message); }
+}
+
+fs.writeFileSync(cacheFile, JSON.stringify(cache));
+console.log('checked ' + data.widgets.length + ' elements and ' + data.openings.length + ' openings (' + engineChecks + ' new engine checks)');
+if (process.argv.includes('--info')) info.forEach(x => console.log('info  ' + x));
+warnings.forEach(x => console.log('WARN  ' + x));
+errors.forEach(x => console.log('ERROR ' + x));
+console.log(errors.length + ' errors, ' + warnings.length + ' warnings');
+process.exit(errors.length ? 1 : 0);
