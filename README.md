@@ -1,5 +1,7 @@
 # Chess: from first move to grandmaster
 
+**Read it online: https://octasmuff.github.io/chess-guide/**
+
 An interactive learning guide to chess in six levels, from how the pieces move to grandmaster strategy. The finished guide is one file, **`index.html`**: open it in a browser, or serve this folder:
 
 ```
