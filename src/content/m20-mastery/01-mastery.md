@@ -94,6 +94,15 @@ The **Elo rating system** lets you predict results. Use the calculator below to 
 ::: elo
 :::
 
+::: story
+title: The Black Death
+dateline: Vienna · 1873
+
+**Joseph Henry Blackburne** took up chess at eighteen after reading about Paul Morphy. At his first great tournament, in Vienna in 1873, he played so fiercely that a writer called him *the Black Death of the chessboard*. The nickname stayed with him for fifty years.
+
+He earned his living with exhibitions, a hundred or more every winter, blindfold and sighted, in towns all over Britain. He was still playing for the British title at the age of seventy-two, and shared first place.
+:::
+
 ::: key
 Use your clock on the critical moments and avoid time trouble. Know touch-move and the draw-offer etiquette. Between moves of equal value, pick the one your opponent will find hardest.
 :::
@@ -130,6 +139,15 @@ His central lesson to young players was that **honest self-criticism**, analysin
 by: José Raúl Capablanca
 
 You may learn much more from a game you lose than from a game you win. You will have to lose hundreds of games before becoming a good player.
+:::
+
+::: story
+title: Beating Karpov at thirteen
+dateline: Reykjavik · March 2004
+
+**Magnus Carlsen** was thirteen when he played in a blitz tournament in Reykjavik and beat the former world champion **Anatoly Karpov**. The next day, in the rapid event, he was paired with **Garry Kasparov**, the strongest player alive.
+
+He had a winning position in the first game and let it go to a draw. Then he lost the second. Nine years later he was champion of the world.
 :::
 
 ::: key

@@ -31,6 +31,15 @@ q: You are calculating a sharp position and have found that your first two candi
 This is exactly the moment the Kotov syndrome strikes. Under time pressure, a quickly checked safe move is better than a gamble you have not looked at.
 :::
 
+::: story
+title: The memory man of Brooklyn
+dateline: United States · around 1900
+
+**Harry Nelson Pillsbury** travelled America giving shows in which he played chess, draughts and whist at the same time without seeing the boards. He would also have a long list of words read to him, among them *Antiphlogistine*, *plasmon* and *Piet Potgelter's Rost*, and then repeat it forwards and backwards.
+
+The next day he could still recite it. Memory helped him, but he was one of the best players in the world for another reason. He saw what the positions meant.
+:::
+
 ::: key
 List the candidates first, calculate each branch once to a clear evaluation, then decide. Beware the Kotov syndrome: never play an uncalculated move out of frustration.
 :::
@@ -110,6 +119,15 @@ Each knight move changes the file and rank by three squares in total, at most. G
 
 ::: tip
 Two daily habits that build visualisation: (1) replay master games from a book without setting up a board, and check yourself every ten moves; (2) solve puzzles without moving the pieces, then play your whole solution out at once and see if it works.
+:::
+
+::: story
+title: Forty-eight boards and an exercise bike
+dateline: Las Vegas · 3 December 2016
+
+**Timur Gareyev** put on a blindfold, sat down on an exercise bike and started forty-eight games at the same time. He saw no board for about nineteen hours. When it was over he had won thirty-five, drawn seven and lost six. He is thought to have cycled about eighty kilometres as well.
+
+Guinness recognised it as a world record. Such exhibitions were banned in the Soviet Union in 1930, because they were thought to be bad for the health.
 :::
 
 ::: key

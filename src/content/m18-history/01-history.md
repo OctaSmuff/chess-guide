@@ -50,6 +50,15 @@ In London and Paris, the great chess clubs of the 18th and 19th centuries met in
 In 1834–36 the London and Paris clubs played a correspondence match. The Paris players used a then-unfashionable defence, 1.e4 e6, and it has been called the **French Defence** ever since.
 :::
 
+::: story
+title: Three opponents, no boards
+dateline: London · 9 May 1783
+
+The composer and chess master **Philidor** played three games at once at a chess club in St James's Street, London, in May 1783, without seeing any of the boards. He let all three opponents have White, and gave one of them a pawn as well.
+
+The people present were so sure that later generations would not believe it that they signed sworn statements. Today a strong master can do the same after a little practice. Somebody had to show that it was possible.
+:::
+
 ::: key
 In the 18th and 19th centuries, chess lived in coffee houses and correspondence matches. The Turk, the most famous "chess machine", was a hoax with a hidden human player.
 :::
@@ -102,6 +111,15 @@ by: Alexander Alekhine
 During a chess competition a chess master should be a combination of a beast of prey and a monk.
 :::
 
+::: story
+title: The champion and the professor
+dateline: Berlin · 1905–1930s
+
+**Emanuel Lasker** was world champion for twenty-seven years, longer than anyone else, and had other things on his mind for much of it. In 1905 he published a theorem about polynomial rings that is still taught at universities.
+
+In Berlin he went for long walks with **Albert Einstein**. They argued about the theory of relativity, which Lasker did not quite accept. Einstein later wrote the preface to a biography of him, and said how glad he was to have known him.
+:::
+
 ::: key
 Steinitz founded positional chess, Lasker reigned 27 years, Capablanca perfected technique, and Alekhine fused preparation with attack. Alekhine died as champion in 1946.
 :::
@@ -123,6 +141,15 @@ The champions of the era each had a distinct style:
 
 ::: fact
 Botvinnik prepared for matches by playing training games in a smoke-filled room, against an opponent instructed to blow smoke in his face, so that he would be used to it in tournaments. He also had his opponents' games studied and published his own analyses openly, inviting criticism.
+:::
+
+::: story
+title: Five years at the top
+dateline: London · 1929–1933
+
+**Mir Sultan Khan** came to England in 1929 in the household of a landowner from the Punjab. He had learned Indian chess as a boy, with different rules, and had known the European game for only a few years. That summer he became British champion.
+
+He won the title twice more and beat Capablanca. In 1933 his patron went home and took him along, and he hardly played again. In 2024, fifty-eight years after his death, he was made an honorary grandmaster.
 :::
 
 ::: key
@@ -215,6 +242,24 @@ All three became exceptionally strong players. **Susan** became women's world ch
 
 Other milestones: **Nona Gaprindashvili** of Georgia became the first woman awarded the full grandmaster title, in 1978. **Hou Yifan** of China became women's world champion in 2010 at 16, the youngest ever. Today there are dozens of women grandmasters, though they remain a small minority of top players, a gap that many in chess are working to close.
 
+::: story
+title: Fifty-nine men
+dateline: Tbilisi and Hollywood · 1962–2022
+
+**Nona Gaprindashvili** of Georgia was women's world champion for sixteen years, and in 1978 became the first woman to receive the full grandmaster title. The television series *The Queen's Gambit* mentioned her in one sentence: she had never faced men.
+
+She had played at least fifty-nine men by 1968 alone, ten of them grandmasters. In 2021, aged eighty, she sued Netflix. The case was settled a year later.
+:::
+
+::: story
+title: The queen of Katwe
+dateline: Kampala, Uganda · 2005–2016
+
+**Phiona Mutesi** grew up in Katwe, the largest slum in Kampala. She was about nine when she followed her brother to a place where children were given a bowl of porridge and taught chess. She came back for the porridge and stayed for the game.
+
+She went on to play for Uganda at the Chess Olympiad. A book about her life appeared in 2012, and in 2016 Disney turned it into a film.
+:::
+
 ::: key
 Vera Menchik was the first women's world champion; Judit Polgar became a grandmaster at 15 and reached the world's top ten; Nona Gaprindashvili was the first woman grandmaster.
 :::
@@ -241,6 +286,24 @@ The **Elo rating system**, devised by the Hungarian-American physics professor *
 :::
 
 Online chess has transformed the game. Millions of games are played every day on sites like Chess.com and Lichess, top players stream their games to large audiences, and the pandemic of 2020 and the television series *The Queen's Gambit* brought in a whole new generation of players.
+
+::: story
+title: Sixty hours in Times Square
+dateline: New York · April 2024
+
+**Tunde Onakoya** learned chess in a barber's shop in Ikorodu, near Lagos. As an adult he started *Chess in Slums Africa*, which uses the game to bring children back into education.
+
+In April 2024 he sat down at a board in Times Square with the American master Shawn Martinez and played without stopping for sixty hours, longer than anybody before him. He wanted to raise a million dollars for children's schooling, and people from all over New York came to cheer him on.
+:::
+
+::: story
+title: Wrong trousers
+dateline: New York · December 2024
+
+At the World Rapid Championship in New York, **Magnus Carlsen** arrived in jeans, which the dress code did not allow. He was fined two hundred dollars and asked to change. He offered to do it the next day. That was not enough, and he left the tournament.
+
+A few days later the rules were relaxed a little and he came back for the blitz championship. He shared first place with Ian Nepomniachtchi. The jeans were later sold at auction for charity.
+:::
 
 ::: key
 Kramnik, Anand, Carlsen, Ding and Gukesh followed Kasparov. The grandmaster title was created by FIDE in 1950; the Elo rating system was adopted in 1970.

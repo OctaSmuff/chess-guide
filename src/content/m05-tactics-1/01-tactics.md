@@ -82,6 +82,15 @@ goal: White to move and win material
 Nc7+ forks king and rook. You met this one in "How to choose a move": checks first.
 :::
 
+::: story
+title: Taught by a psychiatrist
+dateline: Los Angeles · 1965
+
+When **Ray Charles** went into hospital in 1965 to end his heroin addiction, his psychiatrist Friedrich Hacker taught him to play chess. The singer was blind. He used a board with raised squares and holes for the pieces, and read the position with his fingers.
+
+He played for the rest of his life. When somebody asked if people tried to cheat him, he laughed and said that you cannot cheat in chess: "I'm gonna see that!"
+:::
+
 ::: key
 A fork attacks two targets at once. Look for squares from which one of your pieces could hit two loose or valuable enemy pieces, especially the king.
 :::
@@ -329,5 +338,14 @@ mate: 1
 rating: 500
 themes: mate-in-1 back-rank
 goal: White to move
+:::
+
+::: story
+title: The world's youngest grandmaster
+dateline: Budapest · 2021
+
+In 2002 **Sergey Karjakin** became a grandmaster at the age of twelve years and seven months, and for nineteen years nobody could beat that record. Then the American **Abhimanyu Mishra** moved to Budapest with his father and played one tournament after another.
+
+On 30 June 2021 he had the title, aged twelve years, four months and twenty-five days.
 :::
 

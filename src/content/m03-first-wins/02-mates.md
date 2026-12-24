@@ -114,6 +114,15 @@ If you get stuck going round in circles, look for the moment when the enemy king
 Computers have solved these endings completely. The longest possible king-and-queen mate takes 10 moves, the longest king-and-rook mate 16. Fifty moves is the legal limit before the defender can claim a draw, so with good technique there is plenty of time.
 :::
 
+::: story
+title: The machine that could mate
+dateline: Madrid and Paris · 1912–1914
+
+Long before computers, the Spanish engineer **Leonardo Torres Quevedo** built a machine that played this very ending. *El Ajedrecista*, the chess player, was finished in 1912 and shown in Paris in 1914. It had a white king and rook, and its human opponent moved the black king.
+
+There was no person hidden inside, as there had been in the Turk. An electrical mechanism found the black king and answered. It did not always mate in the fewest moves, but it always mated.
+:::
+
 ::: key
 King and rook mate by cutting the enemy king off with the rook, bringing the king into opposition, checking to push the defender back, and using waiting moves when needed.
 :::
@@ -198,6 +207,15 @@ Checks first! **Ra8** is mate along Black's back rank. Black's rook on b2 went p
 by: attributed to Emanuel Lasker
 
 When you see a good move, look for a better one.
+:::
+
+::: story
+title: Two hours and twenty minutes
+dateline: Vigo, Spain · 1980
+
+In 1980 the Brazilian master **Francisco Trois** thought for two hours and twenty minutes over his seventh move against Luis Santos. He had only two sensible moves to choose from.
+
+Afterwards somebody asked him what on earth he had been thinking about. He said that he did not know either. A good thinking routine is mostly there to stop this from happening to you.
 :::
 
 ::: key

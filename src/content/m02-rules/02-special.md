@@ -62,6 +62,15 @@ Castling took its modern form slowly. For centuries different regions had their 
 Even the modern rule had a hole in it. In the early 1970s the Dutch writer **Tim Krabbé** published a joke problem in which White promotes a pawn to a rook on e8, then "castles" with it vertically: the king on e1 goes to e3 and the new rook lands on e2. The rule book at the time only said that neither the king nor the rook could have moved, and this rook never had. FIDE soon rewrote the rule to say the rook must be on the same rank as the king.
 :::
 
+::: story
+title: Castling on move forty-eight
+dateline: 1994 and 2002
+
+Most players castle in the first ten moves. The rules only say that king and rook must not have moved, and that the way must be free and safe. In a game between Neshewat and Garrison in 1994, one player castled on **move 48**. In 2002 it happened again on the same move in a game between Somogyi and Black.
+
+As far as anyone has found, those are the latest castling moves in serious play.
+:::
+
 ::: key
 Castling moves the king two squares toward a rook and puts the rook on the other side. It is illegal if either piece has moved, if anything is in between, or if the king is in check, passes through check, or lands in check.
 :::
@@ -193,6 +202,15 @@ At a tournament in Belgrade in 1989, Ivan Nikolić and Goran Arsović sat down t
 Short "grandmaster draws", agreed after a handful of moves, became such a problem that some tournaments now forbid draw offers before move 30 or 40. The idea is called the **Sofia rule**, after the 2005 tournament in Sofia, Bulgaria, that introduced it.
 :::
 
+::: story
+title: Seven hours and forty-five minutes
+dateline: Dubai · 2021
+
+Five games of the 2021 world championship match between **Magnus Carlsen** and **Ian Nepomniachtchi** had been drawn, and people were complaining that modern chess was too perfect to produce a winner. Then came game six.
+
+It lasted 136 moves and seven hours and forty-five minutes, the longest game in the history of the championship. Carlsen had a rook, a knight and two pawns against a queen, and won after midnight. Nepomniachtchi never recovered, and lost three of the next five games.
+:::
+
 ::: key
 Games are drawn by stalemate, agreement, threefold repetition, the fifty-move rule, or insufficient material to mate. A lone knight or bishop can never checkmate.
 :::
@@ -240,6 +258,15 @@ Both rooks could reach d1, so the notation must say which one moved: Rad1 if it 
 
 ::: fact
 For most of the twentieth century, books in English used **descriptive notation**, in which 1.e4 was written "P-K4" (pawn to king four) and every square had two names, one from each player's side. Algebraic notation, long standard in most of Europe, took over the English-speaking world in the 1970s and 1980s. If you find an old book full of "N-KB3", that is what you are looking at.
+:::
+
+::: story
+title: Letters the FBI wanted to read
+dateline: Hollywood · 1940s
+
+**Humphrey Bogart** was a strong amateur. As an unknown young actor in New York he had played strangers for a dollar a game. During the war he played chess by post with American soldiers overseas.
+
+The letters were full of strange groups of letters and numbers, and that made the FBI nervous. They were intercepted, in case the moves were a code. They were moves.
 :::
 
 ::: key

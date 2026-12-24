@@ -203,6 +203,15 @@ The hardest game to win is a won game.
 When you are under attack, ask three questions in order: *Can I trade the most dangerous attacker? Can I create a counter-threat that is faster? Can I return material to kill the attack?* Only if all three fail, look for the move that defends passively.
 :::
 
+::: story
+title: Chess in a punishment cell
+dateline: Soviet prison camps · 1977–1986
+
+**Natan Sharansky**, a mathematician who demanded the right of Soviet Jews to emigrate, spent nine years in prison and camps, a great deal of it in solitary confinement. To keep his mind alive he played thousands of games of chess against himself in his head.
+
+He was released in 1986 and became a minister in Israel. When the world champion **Garry Kasparov** gave a simultaneous exhibition there, Sharansky took part, and beat him.
+:::
+
 ::: key
 Defend actively: trade attackers (above all the queen), counterattack, and return material when it kills the attack. Panic moves in front of your king usually make things worse.
 :::

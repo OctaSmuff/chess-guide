@@ -3,3 +3,4 @@ __pycache__/
 tests/screenshots/
 tools/out/guide.json
 tools/out/verify-log.txt
+tools/out/verify-cache-*.json

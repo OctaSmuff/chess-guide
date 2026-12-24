@@ -29,6 +29,9 @@ window.__click = function(widget, sq){
 """
 
 
+PART = ""
+
+
 def serve():
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT))
     handler.log_message = lambda *a, **k: None
@@ -61,7 +64,7 @@ def t_home(browser, url):
     ctx, page, errors = new_page(browser, url)
     check("home renders hero", page.locator("h1").first.inner_text().startswith("From your first move"))
     n_mods = page.evaluate("GUIDE.modules.length")
-    check("20 modules in data", n_mods == 20, n_mods)
+    check("28 modules in data", n_mods == 28, n_mods)
     check("sidebar lists every module", page.locator(".mod").count() == n_mods, page.locator(".mod").count())
     check("puzzle of the day board", page.locator(".puzzle-card .cb-board").count() == 1)
     page.screenshot(path=str(SHOTS / "01-home.png"))
@@ -72,6 +75,9 @@ def t_home(browser, url):
 def t_lessons(browser, url):
     ctx, page, errors = new_page(browser, url)
     ids = page.evaluate("Object.keys(GUIDE.lessons)")
+    if PART:
+        k, n = map(int, PART.split("/"))
+        ids = ids[k - 1::n]
     bad = []
     for lid in ids:
         page.evaluate("id => { location.hash = '#/lesson/' + id; }", lid)
@@ -194,7 +200,7 @@ def t_tools(browser, url):
     page.wait_for_selector(".gym-puzzle .cb-board")
     check("gym shows a puzzle", page.locator(".gym-puzzle .cb-board").count() == 1)
     n = page.evaluate("GUIDE.puzzles.length")
-    check("gym has over 150 puzzles", n > 150, n)
+    check("gym has over 1000 puzzles", n > 1000, n)
     page.evaluate("location.hash = '#/gym/rush'")
     page.wait_for_selector(".rush-intro .btn")
     page.click(".rush-intro .btn")
@@ -207,6 +213,27 @@ def t_tools(browser, url):
     page.wait_for_selector(".stat-row")
     check("progress page renders badges", page.locator(".badge").count() > 20)
     check("tools: no console errors", not errors, errors[:3])
+    ctx.close()
+
+
+def t_stories(browser, url):
+    ctx, page, errors = new_page(browser, url)
+    page.evaluate("location.hash = '#/stories'")
+    page.wait_for_selector(".st-items a")
+    total = page.locator(".st-items a").count()
+    true_n = page.evaluate("GUIDE.stories.filter(s => s.label === 'True story').length")
+    check("more than 100 true stories", true_n > 100, true_n)
+    check("stories page lists every story", total == page.evaluate("GUIDE.stories.length"), total)
+    missing = page.evaluate("GUIDE.stories.filter(s => !GUIDE.lessons[s.lesson].html.includes('id=\"' + s.id + '\"')).map(s => s.id)")
+    check("every story is in its lesson", not missing, missing[:3])
+    page.fill(".gl-search", "orangutan")
+    check("story search", page.locator(".st-items a").count() == 1, page.locator(".st-items a").count())
+    page.click(".st-items a")
+    page.wait_for_function("document.querySelector('.les-body') && window.scrollY > 0")
+    page.wait_for_timeout(300)
+    box = page.locator("#story-consulting-an-orangutan").bounding_box()
+    check("a story link opens at the story", box and 0 <= box["y"] < 300, box)
+    check("stories: no console errors", not errors, errors[:3])
     ctx.close()
 
 
@@ -240,13 +267,16 @@ def t_progress(browser, url):
 
 
 TESTS = {"home": t_home, "lessons": t_lessons, "puzzle": t_puzzle, "line": t_line, "play": t_play,
-         "tools": t_tools, "mobile": t_mobile, "progress": t_progress}
+         "tools": t_tools, "mobile": t_mobile, "stories": t_stories, "progress": t_progress}
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default="")
+    ap.add_argument("--part", default="", help="run part k of n of the lessons, e.g. 1/3")
     args = ap.parse_args()
+    global PART
+    PART = args.part
     names = [n for n in args.only.split(",") if n] or list(TESTS)
     srv, url = serve()
     with sync_playwright() as p:

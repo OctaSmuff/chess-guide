@@ -65,6 +65,15 @@ q: You are setting up a board. Which corner square must be light?
 *Light on the right.* h1 is light and a1 is dark. Because the board is symmetrical, h8 is dark and a8 is light, so Black also has a light square in the right-hand corner from their side.
 :::
 
+::: story
+title: The village that teaches chess
+dateline: Ströbeck, Germany · since the Middle Ages
+
+**Ströbeck** is a small village in the Harz district of Germany that calls itself *Schachdorf*, the chess village. A legend says that a nobleman held prisoner in its tower in 1011 taught the game to his guards. What is certain is that a document from 1515 already mentions chess there as an old custom.
+
+The village still lives with the game. There is a chessboard on the square, a chess museum and a festival with people dressed as the pieces.
+:::
+
 ::: key
 Files are the columns a to h, ranks are the rows 1 to 8, and each square is named file-then-rank, like e4. The light square goes in the right-hand corner.
 :::
@@ -106,6 +115,15 @@ q: A rook stands on h1. Which of these squares can it reach in one move on an ot
 - e4
 
 h1 and h8 share the h-file, so the rook slides straight up. g2 and a8 are diagonal from h1, and e4 is on neither the h-file nor the 1st rank.
+:::
+
+::: story
+title: The warder in the drawer
+dateline: Edinburgh and London · 1964–2019
+
+In 1964 an antiques dealer in Edinburgh bought a small carved figure for five pounds. The family kept it in a drawer and wondered what it was. More than fifty years later they took it to Sotheby's. It was a **warder**, the piece we now call a rook, from the medieval Lewis chessmen, missing since the hoard was found in 1831.
+
+In July 2019 it was sold for £735,000.
 :::
 
 ::: key
@@ -307,6 +325,15 @@ q: White to move. Which of these king moves is legal?
 + Kc3
 
 d4, e4 and c4 are all next to the black king on d5, so the white king would be stepping into its attack. Kc3 keeps a safe distance.
+:::
+
+::: story
+title: A town square with living pieces
+dateline: Marostica, Italy · every second September
+
+In the town of **Marostica**, in northern Italy, the main square is paved as a giant chessboard. In September of every even-numbered year hundreds of people in medieval costume play a game on it, with real horses for the knights.
+
+The romantic tale behind it, in which two noblemen play for a lady's hand, was written for the stage in the twentieth century. The horses are real.
 :::
 
 ::: key

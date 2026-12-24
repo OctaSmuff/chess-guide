@@ -106,6 +106,15 @@ moves: 1. d4 d5 2. c4 e5 {The Albin Countergambit.} 3. dxe5 d4 4. e3? Bb4+ 5. Bd
 Do not build your openings around traps. A trap only works against an opponent who errs, and the move that sets it is often weak against good defence. Learn traps to avoid falling into them, and let the opponent's mistakes come to you.
 :::
 
+::: story
+title: Over in three moves
+dateline: Bela Crkva, Yugoslavia · 1984
+
+One of the shortest decisive tournament games between masters took three moves. Đorđević played 1.d4 Nf6 2.Bg5 c6 3.e3 against Kovačević, and **3...Qa5+** was check and won the bishop on g5. White resigned.
+
+The queen gives check on a5 and attacks sideways at the same time. Look for this pattern whenever a bishop stands loose on g5.
+:::
+
 ::: key
 Classic traps punish greed, early queen moves and neglected kings. Each one is easy to avoid once you have seen it.
 :::

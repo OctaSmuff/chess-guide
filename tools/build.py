@@ -39,6 +39,7 @@ KNOWN_KEYS = {
     "guess", "guessfrom", "startat", "solution", "goal", "mate", "rating", "themes", "hint", "alts", "prompt",
     "side", "limit", "level", "threshold", "id", "seconds", "coords", "par", "guarded", "square", "q", "answer",
     "mode", "kicker", "by", "source", "random", "small", "lenient", "intro", "label", "dateline", "goaltext", "explain",
+    "lichess", "tb",
 }
 CALLOUTS = {
     "tip": "Coach's tip",
@@ -51,6 +52,62 @@ CALLOUTS = {
 }
 
 errors = []
+LICHESS = json.loads((SRC / "data" / "lichess-puzzles.json").read_text(encoding="utf-8"))
+# Lichess theme tags -> the guide's theme names (tags that say nothing about the idea are left out)
+THEME_MAP = {
+    "quietMove": "quiet-move", "zugzwang": "zugzwang", "defensiveMove": "only-move", "sacrifice": "sacrifice", "attraction": "decoy",
+    "deflection": "deflection", "intermezzo": "in-between-move", "clearance": "clearance", "interference": "interference",
+    "xRayAttack": "x-ray", "discoveredAttack": "discovered-attack", "discoveredCheck": "discovered-attack", "doubleCheck": "double-check",
+    "capturingDefender": "removing-the-defender", "trappedPiece": "trapped-piece", "hangingPiece": "hanging-piece", "fork": "fork",
+    "pin": "pin", "skewer": "skewer", "advancedPawn": "passed-pawn", "promotion": "promotion", "underPromotion": "underpromotion",
+    "enPassant": "en-passant", "exposedKing": "exposed-king", "kingsideAttack": "kingside-attack", "queensideAttack": "queenside-attack",
+    "attackingF2F7": "f7-f2", "backRankMate": "back-rank", "smotheredMate": "smothered-mate", "arabianMate": "arabian-mate",
+    "bodenMate": "boden-mate", "anastasiaMate": "anastasia-mate", "hookMate": "hook-mate", "dovetailMate": "dovetail-mate",
+    "pillsburysMate": "pillsbury-mate", "operaMate": "opera-mate", "epauletteMate": "epaulette-mate", "equality": "saving-the-game",
+    "rookEndgame": "rook-endgame", "pawnEndgame": "pawn-endgame", "knightEndgame": "knight-endgame", "bishopEndgame": "bishop-endgame",
+    "queenEndgame": "queen-endgame", "queenRookEndgame": "queen-endgame",
+}
+
+
+def lichess_puzzle(pid):
+    """Config for a puzzle from the CC0 bank: position, solution, rating, themes, goal."""
+    p = LICHESS[pid]
+    sol = p["sol"].split()
+    n = next((int(t[6:]) for t in p["t"] if re.match(r"mateIn\d$", t)), 0)
+    side = "White" if " w " in p["fen"] else "Black"
+    themes = []
+    for t in p["t"]:
+        t = THEME_MAP.get(t)
+        if t and t not in themes:
+            themes.append(t)
+    if len(sol) >= 7 and not n:
+        themes.append("calculation")
+    cfg = {"fen": p["fen"], "solution": " ".join(sol), "rating": str(p["r"])}
+    if n and len(sol) == 2 * n - 1:
+        cfg["mate"] = str(n)
+        cfg["goal"] = "%s to move: mate in %d" % (side, n)
+        themes.insert(0, "mate-in-%d" % n)
+    elif "equality" in p["t"]:
+        cfg["goal"] = "%s to move and save the game" % side
+    elif "defensiveMove" in p["t"]:
+        cfg["goal"] = "%s to move: find the only move" % side
+    else:
+        cfg["goal"] = "%s to move and win" % side
+    cfg["themes"] = " ".join(themes or ["calculation"])
+    return cfg
+
+
+def numbered(fen, sans):
+    """'1.Nf7+ Kg8 2.Nh6+' for a solution list."""
+    out, n, white = [], int(fen.split()[5]) if len(fen.split()) > 5 else 1, " w " in fen
+    for i, san in enumerate(sans):
+        if white:
+            out.append("%d.%s" % (n, san))
+        else:
+            out.append(("%d...%s" % (n, san)) if i == 0 else san)
+            n += 1
+        white = not white
+    return " ".join(out)
 
 
 def slug(s):
@@ -269,7 +326,7 @@ def render_block(kind, header, lines, ctx):
         for k in ("flip", "heat", "small", "lenient"):
             if k in cfg:
                 c[k] = bool_of(cfg[k])
-        ctx.widgets.append({"type": "view", "cfg": c})
+        ctx.widgets.append({"type": "view", "cfg": c, "tb": cfg.get("tb")})
         return widget("view", c)
     if kind in ("line", "game"):
         global moves_intro_arrows
@@ -298,6 +355,8 @@ def render_block(kind, header, lines, ctx):
         ctx.widgets.append({"type": "line", "cfg": c})
         return widget("line", c)
     if kind == "puzzle":
+        if "lichess" in cfg:
+            cfg = {**lichess_puzzle(cfg["lichess"]), "id": "lichess-" + cfg["lichess"], **cfg}
         c = {"id": cfg.get("id") or ctx.next_id("puzzle"), "fen": cfg["fen"], "solution": solution_list(cfg.get("solution", ""))}
         if "mate" in cfg:
             c["mate"] = int(cfg["mate"])
@@ -310,7 +369,9 @@ def render_block(kind, header, lines, ctx):
         c["themes"] = split_list(cfg.get("themes", ""))
         if body_html or cfg.get("explain"):
             c["explain"] = inline(cfg.get("explain", "")) + body_html
-        ctx.widgets.append({"type": "puzzle", "cfg": c})
+        elif "lichess" in cfg and ctx.lesson_id != "gym":
+            c["explain"] = "<p>The line: <b>%s</b>.</p>" % numbered(c["fen"], c["solution"])
+        ctx.widgets.append({"type": "puzzle", "cfg": c, "tb": cfg.get("tb")})
         ctx.puzzles.append(dict(c, lesson=ctx.lesson_id))
         return widget("puzzle", c)
     if kind == "play":
@@ -325,7 +386,7 @@ def render_block(kind, header, lines, ctx):
         for k in ("limit", "level", "threshold"):
             if k in cfg:
                 c[k] = int(cfg[k])
-        ctx.widgets.append({"type": "play", "cfg": c})
+        ctx.widgets.append({"type": "play", "cfg": c, "tb": cfg.get("tb")})
         out = widget("play", c)
         return out + (('<div class="cw-after">%s</div>' % body_html) if body_html else "")
     if kind in ("squares", "quest", "attacks"):
@@ -403,9 +464,11 @@ def render_block(kind, header, lines, ctx):
     if kind == "story":
         title = inline(cfg.get("title", header or ""))
         date = inline(cfg.get("dateline", ""))
-        ctx.stories.append({"title": re.sub("<[^>]+>", "", title), "lesson": ctx.lesson_id})
         label = inline(cfg.get("label", "")) or "True story"
-        return ('<aside class="story"><div class="story-kicker">%s%s</div><h4 class="story-title">%s</h4>%s</aside>'
+        sid = "story-" + slug(title)
+        ctx.stories.append({"id": sid, "title": re.sub("<[^>]+>", "", title), "date": re.sub("<[^>]+>", "", date), "label": label,
+                            "lesson": ctx.lesson_id, "html": body_html})
+        return (('<aside class="story" id="%s">' % sid) + '<div class="story-kicker">%s%s</div><h4 class="story-title">%s</h4>%s</aside>'
                 % (label, (" · " + date) if date else "", title, body_html))
     if kind == "quote":
         text = inline(cfg.get("q", "") or " ".join(x.strip() for x in body if x.strip()))
@@ -488,12 +551,11 @@ def load_module(mod):
 
 
 def load_bank():
-    f = SRC / "data" / "puzzles.md"
-    if not f.exists():
-        return [], []
     ctx = Ctx("gym", "gym")
-    lines = f.read_text(encoding="utf-8").replace("\r\n", "\n").split("\n")
-    render_lesson(lines, ctx)
+    for name in ("puzzles.md", "puzzles-lichess.md"):
+        f = SRC / "data" / name
+        if f.exists():
+            render_lesson(f.read_text(encoding="utf-8").replace("\r\n", "\n").split("\n"), ctx)
     return ctx.puzzles, ctx.widgets
 
 
@@ -529,9 +591,9 @@ def load_glossary():
 def main():
     modules = json.loads((SRC / "modules.json").read_text(encoding="utf-8"))
     data = {"levels": LEVELS, "modules": [], "lessons": {}, "puzzles": [], "quotes": [], "openings": load_openings(),
-            "glossary": load_glossary()}
+            "glossary": load_glossary(), "stories": []}
     all_widgets = []
-    stats = {"lessons": 0, "words": 0, "boards": 0, "puzzles": 0, "games": 0, "stories": 0, "quotes": 0, "quizzes": 0, "minutes": 0}
+    stats = {"lessons": 0, "words": 0, "boards": 0, "puzzles": 0, "games": 0, "stories": 0, "true_stories": 0, "quotes": 0, "quizzes": 0, "minutes": 0}
     for mod in modules:
         lessons = load_module(mod)
         if not lessons:
@@ -543,6 +605,8 @@ def main():
             data["lessons"][l["id"]] = {"html": l["html"], "keys": l["keys"]}
             data["puzzles"].extend(l["_puzzles"])
             data["quotes"].extend(l["_quotes"])
+            for s in l["_stories"]:
+                data["stories"].append({k: s[k] for k in ("id", "title", "date", "label", "lesson")})
             for w in l["_widgets"]:
                 all_widgets.append(dict(w, where=l["id"]))
             stats["lessons"] += 1
@@ -553,6 +617,7 @@ def main():
             stats["games"] += sum(1 for w in l["_widgets"] if w["type"] == "line")
             stats["quizzes"] += sum(1 for w in l["_widgets"] if w["type"] in ("quiz", "pick"))
             stats["stories"] += len(l["_stories"])
+            stats["true_stories"] += sum(1 for s in l["_stories"] if s["label"] == "True story")
             stats["quotes"] += len(l["_quotes"])
         data["modules"].append(entry)
     bank, bank_widgets = load_bank()
@@ -561,6 +626,9 @@ def main():
     data["puzzles"].extend(bank)
     all_widgets.extend(dict(w, where="gym") for w in bank_widgets)
     stats["bank"] = len(bank)
+    sids = [s["id"] for s in data["stories"]]
+    for d in set(x for x in sids if sids.count(x) > 1):
+        errors.append("duplicate story id " + d)
     ids = [p["id"] for p in data["puzzles"]]
     for d in set(x for x in ids if ids.count(x) > 1):
         errors.append("duplicate puzzle id " + d)
@@ -578,7 +646,7 @@ def main():
             .replace("/*JS*/", other.replace("</script", "<\\/script"))
             .replace("/*DATA*/", payload))
     OUT.write_text(page, encoding="utf-8")
-    print("lessons %(lessons)d | %(minutes)d min | %(words)d words | %(boards)d interactive elements | %(puzzles)d lesson puzzles + %(bank)d gym puzzles | %(games)d games/lines | %(quizzes)d questions | %(stories)d stories | %(quotes)d quotes" % stats)
+    print("lessons %(lessons)d | %(minutes)d min | %(words)d words | %(boards)d interactive elements | %(puzzles)d lesson puzzles + %(bank)d gym puzzles | %(games)d games/lines | %(quizzes)d questions | %(stories)d stories (%(true_stories)d true) | %(quotes)d quotes" % stats)
     print("openings %d | glossary %d | output %.0f KB" % (len(data["openings"]), len(data["glossary"]), OUT.stat().st_size / 1024))
     if errors:
         print("\nERRORS:")

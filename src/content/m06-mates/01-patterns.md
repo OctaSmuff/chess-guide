@@ -242,3 +242,12 @@ themes: anastasia-mate mate-in-2
 goal: White to move
 id: m06-practice-anastasia
 :::
+::: story
+title: Boxing gloves and bishops
+dateline: Berlin and Amsterdam · 2003
+
+A French comic book of 1992 by **Enki Bilal** showed a future in which champions box and play chess against each other. The Dutch artist **Iepe Rubingh** read it and decided to try. In 2003 he put on the first real match, and boxed in it himself.
+
+In **chess boxing** the rounds alternate: a few minutes of fast chess, then a round in the ring. You win by checkmate or by knockout, whichever comes first.
+:::
+

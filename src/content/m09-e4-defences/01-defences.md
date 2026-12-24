@@ -163,6 +163,15 @@ title: Caro-Kann: the Advance Variation
 moves: 1. e4 c6 2. d4 d5 3. e5 Bf5 {The bishop gets outside the pawn chain before ...e6.} 4. Nf3 e6 5. Be2 c5 {Striking at d4, the base of the chain, just as in the French.}
 :::
 
+::: story
+title: Twenty-four moves to be taken seriously
+dateline: Hamburg · 1885
+
+**Horatio Caro** and **Marcus Kann** were not among the great masters of their day. They published their analysis of 1...c6 in 1886. A year before, Kann had shown what it could do by beating the attacking star **Jacques Mieses** in twenty-four moves.
+
+It has a reputation for being dull. Capablanca, Botvinnik, Petrosian and Karpov, four world champions who hated losing, all trusted it.
+:::
+
 ::: key
 The Caro-Kann prepares ...d5 with ...c6 so that the c8 bishop can develop outside the pawn chain. Solid, reliable, and harder to attack than it looks.
 :::

@@ -798,6 +798,117 @@ goal: White to move: mate in 4
 :::
 
 ::: puzzle
+id: gym-f-m22-forced-the-only-move-p1
+fen: 8/5k2/7P/5K2/8/8/8/8 b - - 0 1
+solution: Kg8
+alts: Kf8
+rating: 800
+themes: only-move pawn-endgame
+tb: draw
+goal: Black to move: hold the draw
+:::
+
+::: puzzle
+id: gym-f-m22-ra6
+fen: 7k/7p/8/8/4b3/5r2/5P1P/R5RK b - - 0 1
+solution: Ra3+ f3 Bxf3+ Rg2 Rxa1#
+mate: 3
+rating: 1500
+themes: mate-in-3 discovered-attack
+goal: Black to move: mate in 3
+:::
+
+::: puzzle
+id: gym-m-m22-ra6
+fen: kr5r/p1p5/2R5/3B4/8/8/P7/K7 w - - 0 1
+solution: Rh6+ c6 Bxc6+ Rb7 Rxh8#
+mate: 3
+rating: 1500
+themes: mate-in-3 discovered-attack
+goal: White to move: mate in 3
+:::
+
+::: puzzle
+id: gym-f-m22-rg1
+fen: 2brrn1k/1p3RRp/p5pB/8/2BP4/2P5/PP4P1/6K1 w - - 0 1
+solution: Rg8+ Kxg8 Rxf8#
+mate: 2
+rating: 1600
+themes: mate-in-2 double-check sacrifice
+goal: White to move: mate in 2
+:::
+
+::: puzzle
+id: gym-m-m22-rg1
+fen: 1k6/1p4pp/5p2/4pb2/8/bP5P/Prr3P1/K1NRRB2 b - - 0 1
+solution: Rb1+ Kxb1 Rxc1#
+mate: 2
+rating: 1600
+themes: mate-in-2 double-check sacrifice
+goal: Black to move: mate in 2
+:::
+
+::: puzzle
+id: gym-f-m22-look-first
+fen: 3r3k/1R3Qpp/8/8/7q/8/5PP1/6K1 b - - 0 1
+solution: Rd1#
+mate: 1
+rating: 500
+themes: mate-in-1 back-rank
+goal: Black to move. Before you look for a draw, look for more
+:::
+
+::: puzzle
+id: gym-m-m22-look-first
+fen: 1k6/1pp5/8/Q7/8/8/PPq3r1/K3R3 w - - 0 1
+solution: Re8#
+mate: 1
+rating: 500
+themes: mate-in-1 back-rank
+goal: White to move. Before you look for a draw, look for more
+:::
+
+::: puzzle
+id: gym-f-m22-perpetual
+fen: 7k/QR4pp/8/8/7q/8/6P1/6K1 b - - 0 1
+solution: Qe1+ Kh2 Qh4+ Kg1 Qe1+
+rating: 1000
+themes: saving-the-game perpetual-check
+goal: Black to move and draw
+:::
+
+::: puzzle
+id: gym-f-m22-mad-rook
+fen: k7/P1R5/1K6/8/8/8/8/7r b - - 0 1
+solution: Rb1+ Kc6 Rb6+
+alts: Rh6+ Rh8 Rc1
+rating: 1400
+themes: saving-the-game stalemate
+tb: draw
+goal: Black to move and draw
+:::
+
+::: puzzle
+id: gym-f-m22-avoid
+fen: 5q2/8/8/8/8/6k1/8/7K b - - 0 1
+solution: Qf1#
+mate: 1
+rating: 400
+themes: mate-in-1 stalemate
+goal: Black to move: win, and do not spoil it
+:::
+
+::: puzzle
+id: gym-m-m22-avoid
+fen: k7/8/1K6/8/8/8/8/2Q5 w - - 0 1
+solution: Qc8#
+mate: 1
+rating: 400
+themes: mate-in-1 stalemate
+goal: White to move: win, and do not spoil it
+:::
+
+::: puzzle
 id: gym-f-m16-endgame-kp-r-ti-s-miracle-p1
 fen: 8/8/8/8/7P/K1p5/8/7k b - - 0 1
 solution: Kg2
@@ -813,6 +924,59 @@ solution: c2 Rd3+ Kb4 Rd4+ Kb5 Rd5+ Kb6 Rd6+ Kc7 Rd5 c1=R Ra5 Kb6
 rating: 2000
 themes: endgame-study underpromotion rook-endgame
 goal: Black to move and win
+:::
+
+::: puzzle
+id: gym-f-m26-short-side
+fen: 1R6/8/8/8/4p3/4k3/r7/4K3 w - - 0 1
+solution: Kf1
+alts: Rb3+
+rating: 1700
+themes: rook-endgame only-move
+tb: draw
+goal: White to move and draw
+:::
+
+::: puzzle
+id: gym-f-m26-vancura
+fen: 8/8/8/8/1k6/p4R2/6K1/r7 w - - 0 1
+solution: Rf4+
+rating: 1900
+themes: rook-endgame only-move
+tb: draw
+goal: White to move and draw
+:::
+
+::: puzzle
+id: gym-f-m26-philidor
+fen: 8/8/8/8/q7/2k5/1R6/1K6 b - - 0 1
+solution: Qe4+ Ka2 Qa8+ Kb1 Qa4
+rating: 2100
+themes: queen-endgame zugzwang
+tb: win
+goal: Black to move: hand the move to White
+:::
+
+::: puzzle
+id: gym-f-m26-two-knights
+fen: 8/8/8/3P2n1/8/5nk1/8/7K b - - 0 1
+solution: Ne4 d6 Nf2#
+mate: 2
+rating: 1500
+themes: knight-endgame mate-in-2
+tb: win
+goal: Black to move: mate in 2
+:::
+
+::: puzzle
+id: gym-m-m26-two-knights
+fen: k7/8/1KN5/8/1N2p3/8/8/8 w - - 0 1
+solution: Nd5 e3 Nc7#
+mate: 2
+rating: 1500
+themes: knight-endgame mate-in-2
+tb: win
+goal: White to move: mate in 2
 :::
 
 ::: puzzle

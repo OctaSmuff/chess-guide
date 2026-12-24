@@ -123,6 +123,15 @@ q: You notice that if it were your opponent's move, they would play ...Ng4, atta
 h3 takes the g4 square from the knight in advance. It costs a tempo but removes the opponent's most promising idea. That is prophylaxis: preventing, rather than reacting.
 :::
 
+::: story
+title: Yoghurt and a hypnotist
+dateline: Baguio, Philippines · 1978
+
+The 1978 match between **Anatoly Karpov** and **Viktor Korchnoi**, who had fled the Soviet Union two years before, was full of suspicion. When Karpov was handed a yoghurt during a game, Korchnoi's team protested that it might be a coded message. In the end it was agreed what colour it would be and when it would be served.
+
+A psychologist called Zukhar sat in the hall and stared at Korchnoi. Korchnoi answered with mirrored glasses. Karpov won by six games to five.
+:::
+
 ::: key
 Prophylaxis: ask what your opponent wants, and prevent it if you can do so while improving your position.
 :::
@@ -220,6 +229,15 @@ Masters also plan by asking about the **worst piece** (improve it), the **oppone
 by: Savielly Tartakower
 
 Tactics is knowing what to do when there is something to do; strategy is knowing what to do when there is nothing to do.
+:::
+
+::: story
+title: The champion who saved the children
+dateline: Leningrad · 1941
+
+**Lyudmila Rudenko** was women's world champion from 1950 to 1953. When she was asked for the most important thing she had done in her life, she did not mention the title.
+
+During the war she organised a train that took children out of Leningrad, before hunger closed in on the city.
 :::
 
 ::: key

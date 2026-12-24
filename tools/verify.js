@@ -1,6 +1,7 @@
 // Verify every chess position, line and puzzle in the built guide.
 //   node tools/verify.js            (run after python tools/build.py)
 //   node tools/verify.js --fresh    (ignore the cache of engine checks)
+//   node tools/verify.js --shard=1/3   (one third of the work, to run side by side; then once without)
 // Errors (illegal moves, bad FENs, mates that are not mates) fail the run.
 // Warnings flag puzzles where the engine prefers a different first move: read them and decide.
 const fs = require('fs');
@@ -13,7 +14,15 @@ const cacheFile = path.join(OUT, 'verify-cache.json');
 const fresh = process.argv.includes('--fresh');
 const cache = !fresh && fs.existsSync(cacheFile) ? JSON.parse(fs.readFileSync(cacheFile, 'utf8')) : {};
 const only = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7);
+const [shard, shards] = ((process.argv.find(a => a.startsWith('--shard=')) || '').slice(8) || '1/1').split('/').map(Number);
+if (!fresh && shards === 1) {
+  for (const f of fs.readdirSync(OUT)) if (/^verify-cache-\d+\.json$/.test(f)) Object.assign(cache, JSON.parse(fs.readFileSync(path.join(OUT, f), 'utf8')));
+}
+const saveTo = shards > 1 ? path.join(OUT, 'verify-cache-' + shard + '.json') : cacheFile;
+if (shards > 1 && fs.existsSync(saveTo)) Object.assign(cache, JSON.parse(fs.readFileSync(saveTo, 'utf8')));
+let widgetNo = 0;
 const errors = [], warnings = [], info = [];
+let lichess = 0;
 const SQ = /^[a-h][1-8]$/;
 
 function strip(s) { return String(s).replace(/[+#!?=]/g, '').replace(/0/g, 'O'); }
@@ -73,6 +82,8 @@ let engineChecks = 0;
 for (const w of data.widgets) {
   const c = w.cfg, where = w.where + ' [' + w.type + (c.id ? ' ' + c.id : '') + ']';
   if (only && !where.includes(only)) continue;
+  if (shards > 1 && widgetNo++ % shards !== shard - 1) continue;
+  if (engineChecks && engineChecks % 10 === 0) fs.writeFileSync(saveTo, JSON.stringify(cache));
   try {
     if (w.type === 'view') {
       const g = mk(c.fen, c.lenient); if (c.moves) play(g, c.moves, where);
@@ -90,10 +101,14 @@ for (const w of data.widgets) {
       const g = mk(c.fen);
       if (!c.solution.length) throw new Error(where + ': empty solution');
       const key = JSON.stringify([c.fen, c.solution, c.mate || 0]);
+      // Lichess has checked its puzzles with Stockfish at depth and has one winning move at every step.
+      // Here only legality, the mate and short mating searches are repeated.
+      const fromLichess = /^lichess-/.test(c.id || '');
       play(g, c.solution, where);
       if (c.mate) {
         if (c.solution.length !== 2 * c.mate - 1) errors.push(where + ': mate in ' + c.mate + ' needs ' + (2 * c.mate - 1) + ' plies, has ' + c.solution.length);
         if (!g.isCheckmate()) errors.push(where + ': solution does not end in mate');
+        if (fromLichess && c.mate > 2) { lichess++; continue; }
         if (cache[key] === undefined) {
           const s = mk(c.fen); engineChecks++;
           for (let n = 1; n < c.mate; n++) { const r = s.mateIn(n, 2e6); if (r && r !== -1) { warnings.push(where + ': there is a faster mate in ' + n + ' (' + r + ')'); break; } }
@@ -105,6 +120,8 @@ for (const w of data.widgets) {
           }
         }
         if (cache[key].alts && cache[key].alts.length) info.push(where + ': other mating first moves are accepted too: ' + cache[key].alts.join(' '));
+      } else if (fromLichess) {
+        lichess++;
       } else if ((c.themes || []).includes('rules')) {
         // rule demonstrations: the move only has to be legal
       } else {
@@ -121,10 +138,11 @@ for (const w of data.widgets) {
         const goal = String(c.goal || '').toLowerCase();
         const drawGoal = /draw|hold|save|stop|defend|meet|escape/.test(goal) || (c.themes || []).some(t => ['defence', 'development', 'opening'].includes(t));
         const historic = (c.themes || []).includes('famous-game');
-        if (historic) info.push(where + ': historic move ' + c.solution[0] + ' (engine at this depth prefers ' + k.best + ')');
+        if (w.tb) info.push(where + ': endgame verdict is checked by tools/tablebase.js');
+        else if (historic) info.push(where + ': historic move ' + c.solution[0] + ' (engine at this depth prefers ' + k.best + ')');
         else if (strip(k.best) !== strip(c.solution[0]) && !(c.alts || []).some(a => strip(a) === strip(k.best)))
           warnings.push(where + ': engine prefers ' + k.best + ' (' + k.bestScore + ') over ' + c.solution[0] + ' (' + k.solScore + ')  fen ' + c.fen);
-        if (!solOk && !drawGoal && !historic) warnings.push(where + ': solution ' + c.solution[0] + ' only scores ' + k.solScore + ' for the solver  fen ' + c.fen);
+        if (!solOk && !drawGoal && !historic && !w.tb) warnings.push(where + ': solution ' + c.solution[0] + ' only scores ' + k.solScore + ' for the solver  fen ' + c.fen);
       }
       if (!c.rating) warnings.push(where + ': no rating');
     } else if (w.type === 'recall') {
@@ -163,8 +181,8 @@ for (const o of data.openings) {
   } catch (e) { errors.push(e.message); }
 }
 
-fs.writeFileSync(cacheFile, JSON.stringify(cache));
-console.log('checked ' + data.widgets.length + ' elements and ' + data.openings.length + ' openings (' + engineChecks + ' new engine checks)');
+fs.writeFileSync(saveTo, JSON.stringify(cache));
+console.log('checked ' + data.widgets.length + ' elements and ' + data.openings.length + ' openings (' + engineChecks + ' new engine checks, ' + lichess + ' puzzles already checked by Lichess)');
 if (process.argv.includes('--info')) info.forEach(x => console.log('info  ' + x));
 warnings.forEach(x => console.log('WARN  ' + x));
 errors.forEach(x => console.log('ERROR ' + x));

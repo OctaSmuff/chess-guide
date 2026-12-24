@@ -144,6 +144,15 @@ q: You are a bishop and a pawn ahead, but your pawn is on the h-file and your bi
 Against a king in the corner, the wrong bishop with a rook pawn cannot win. The only hope is to keep other material on the board (other pawns, other pieces) so that the fortress never arises.
 :::
 
+::: story
+title: Hut 8
+dateline: Bletchley Park · 1939–1945
+
+When war broke out in 1939, the English team was playing the Olympiad in Buenos Aires. **Hugh Alexander**, **Stuart Milner-Barry** and **Harry Golombek** went home early. All three were soon at Bletchley Park, breaking German codes.
+
+In 1941 Alexander and Milner-Barry signed a letter to Churchill together with Alan Turing and Gordon Welchman, asking for more staff. Milner-Barry took it to Downing Street himself. Churchill's order came back at once: they were to have everything they needed.
+:::
+
 ::: key
 A fortress is a position the stronger side cannot break. Steer towards one when losing; avoid allowing one when winning.
 :::

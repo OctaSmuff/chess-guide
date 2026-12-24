@@ -27,6 +27,15 @@ moves: e4 e5
 Choose openings that lead to positions you enjoy. If you love attacking, play the Italian or the King's Gambit with White and the Sicilian with Black. If you prefer solid manoeuvring, try the London or the Queen's Gambit with White, and the Caro-Kann or the Queen's Gambit Declined with Black.
 :::
 
+::: story
+title: The boy who copied the book
+dateline: Kassa, Hungary · 1890s
+
+**Rudolf Charousek** was a poor law student in the town that is now Košice. The great opening manual of the day, the *Handbuch des Schachspiels*, was far too expensive for him. It is said that he borrowed one and copied the whole thick volume by hand.
+
+He later beat the world champion, Emanuel Lasker, at Nuremberg in 1896, and tied for first in Budapest the same year. Tuberculosis killed him at twenty-six.
+:::
+
 ::: key
 Learn an opening's pawn structures, piece placement, typical tactics and model games before its main-line moves. Ideas last; memorised moves run out.
 :::
@@ -91,6 +100,15 @@ moves: 1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 Bc5!? {Ignoring the threat to f7 an
 
 ::: fact
 The Traxler is named after the Czech priest and problem composer **Karel Traxler**, who played it in 1890. In Germany it is called the Wilkes-Barre Variation, after a Pennsylvania town where it was used in a correspondence game decades later.
+:::
+
+::: story
+title: The priest with the wild opening
+dateline: Bohemia · 1890
+
+The wildest answer to 4.Ng5 is **4...Bc5**, which lets White take on f7 and hopes to mate him for it. It was made famous by **Karel Traxler**, who won a beautiful game with it in 1890.
+
+Traxler was a Catholic priest. He also composed about nine hundred chess problems. In the English-speaking world his gambit is often called the Wilkes-Barre, after a town in Pennsylvania where it was studied decades later.
 :::
 
 ::: key
@@ -176,6 +194,15 @@ The **Four Knights Game**, **1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6**, is the most symmetri
 ::: line
 title: Four Knights: Rubinstein Variation
 moves: 1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. Bb5 Nd4! {Akiba Rubinstein's counterattack, which equalises: if 5.Nxe5?! Qe7 regains the pawn with good play.} 5. Ba4 c6 {Black is fine.}
+:::
+
+::: story
+title: A match by mail coach
+dateline: Edinburgh and London · 1824–1828
+
+In 1824 the chess clubs of **Edinburgh** and **London** began a match by correspondence. The letters travelled by coach, and the match took years. Edinburgh won it, and an opening its players had used, 3.d4, has been called the **Scotch Game** ever since.
+
+Ten years later Paris did the same to London. The defence that the French players chose, 1...e6, became the **French Defence**.
 :::
 
 ::: key

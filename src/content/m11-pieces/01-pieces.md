@@ -173,6 +173,15 @@ goaltext: Use your active king to win the game and promote a pawn
 Material is equal, but White's king is in the centre and Black's is far away. Go after the a7 pawn, and remember that your own a-pawn can run too.
 :::
 
+::: story
+title: The player who was not there
+dateline: New York and Havana · 1965
+
+In 1965 the US State Department did not allow **Bobby Fischer** to travel to Cuba for the Capablanca Memorial. So he played from the Marshall Chess Club in New York. His moves went to Havana by teletype, and the replies came back the same way.
+
+Every game took far longer than usual, and Fischer had to sit through all of it. He finished half a point behind Vasily Smyslov.
+:::
+
 ::: key
 Keep the queen centralised and co-operating, especially with a knight. In the endgame, activate the king at once: it is a strong piece once mating danger is gone.
 :::

@@ -56,6 +56,7 @@ for (const w of data.widgets) {
   if (w.type !== 'puzzle' || w.where === 'gym') continue;
   const p = w.cfg;
   if ((p.themes || []).some(t => SKIP.includes(t))) continue;
+  if (/^lichess-/.test(p.id)) continue; // the Lichess bank has its own file, see tools/gen_lichess.py
   const variants = [{ flip: true, tag: 'f' }];
   if (p.mate && !/[KQkq]/.test(p.fen.split(' ')[2])) variants.push({ mirror: true, tag: 'm' });
   for (const how of variants) {
@@ -66,6 +67,7 @@ for (const w of data.widgets) {
     if (p.mate) out.push('mate: ' + p.mate);
     if (t.alts.length) out.push('alts: ' + t.alts.join(' '));
     out.push('rating: ' + (p.rating || 1000), 'themes: ' + (p.themes || []).join(' '));
+    if (w.tb) out.push('tb: ' + w.tb); // swapping colours or mirroring does not change the verdict
     if (t.goal) out.push('goal: ' + t.goal.replace(/<[^>]+>/g, ''));
     out.push(':::', '');
     n++;

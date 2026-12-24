@@ -153,6 +153,7 @@
       ['#/explorer', 'Opening explorer', '<path d="M12 3v18M12 8l-6 5M12 8l6 5M6 13v5M18 13v5"/>'],
       ['#/analysis', 'Analysis board', '<path d="M4 4h16v16H4zM4 12h16M12 4v16"/>'],
       ['#/progress', 'Your progress', '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'],
+      ['#/stories', 'True stories', '<path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"/>'],
       ['#/glossary', 'Glossary', '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/>']];
     tools.innerHTML = links.map(function (l) {
       var on = (l[0] === '#/' ? (route === '#/' || route === '#') : route.indexOf(l[0]) === 0);
@@ -300,6 +301,7 @@
     [['#/gym', 'Puzzle gym', GUIDE.puzzles.length + ' puzzles: adaptive training, review, daily puzzle and a 3-minute Puzzle Rush.', 'n'],
       ['#/explorer', 'Opening explorer', GUIDE.openings.length + ' named lines. Click through the tree and read what each opening is about.', 'b'],
       ['#/analysis', 'Analysis board', 'Set up any position, play it out and ask the built-in engine for its opinion.', 'q'],
+      ['#/stories', 'True stories', GUIDE.stories.length + ' stories about the people behind the moves, in one place.', 'k'],
       ['#/glossary', 'Glossary', GUIDE.glossary.length + ' terms, from "absolute pin" to "zwischenzug".', 'r']].forEach(function (t) {
       var a = h('a', 'tool-card', tools, pieceIcon(t[3], 'b') + '<div><b>' + t[1] + '</b><p>' + t[2] + '</p></div>'); a.href = t[0];
     });
@@ -394,6 +396,7 @@
       var a = h('a', 'gym-tab' + ((mode || 'train') === t[0] ? ' on' : ''), tabs, t[1]); a.href = '#/gym/' + t[0];
     });
     var stage = h('div', 'gym-stage', wrap);
+    h('p', 'gym-credit muted', wrap, 'Many of these puzzles come from the open <a href="https://database.lichess.org/#puzzles" target="_blank" rel="noopener">Lichess puzzle database</a> (CC0), taken from real games.');
     var m = mode || 'train';
     if (m === 'rush') return rush(stage);
     if (m === 'themes') return themes(stage);
@@ -503,6 +506,38 @@
     var ok = fen && !Core.validateFen(fen);
     window.Widgets.analysis(host, { fen: ok ? fen : null });
   }
+  // ---------- stories ----------
+  function storiesPage() {
+    setPage('page-tool'); renderSidebar(null);
+    var w = h('div', 'tool-page', main);
+    h('div', 'kicker', w, 'Stories');
+    h('h1', '', w, 'The people behind the moves');
+    var n = GUIDE.stories.filter(function (s) { return s.label === 'True story'; }).length;
+    h('p', 'lede', w, n + ' true stories, and ' + (GUIDE.stories.length - n) + ' legends that are marked as such. Each one opens in its lesson, next to the board it belongs to.');
+    var inp = h('input', 'gl-search', w); inp.placeholder = 'Search by title, place or year…'; inp.type = 'search'; inp.setAttribute('aria-label', 'Search the stories');
+    var list = h('div', 'st-list', w);
+    function draw() {
+      var q = inp.value.trim().toLowerCase(), html = '';
+      GUIDE.modules.forEach(function (m) {
+        var hits = GUIDE.stories.filter(function (s) {
+          return MOD_OF[s.lesson] === m && (!q || plain(s.title + ' ' + s.date + ' ' + LESSON_META[s.lesson].title).toLowerCase().indexOf(q) >= 0);
+        });
+        if (!hits.length) return;
+        html += '<h2 class="st-mod">' + m.title + '</h2><ul class="st-items">' + hits.map(function (s) {
+          return '<li><a href="#/stories/' + s.id + '"><b>' + s.title + '</b><span>' + (s.label === 'True story' ? '' : s.label + ' · ') + s.date + '</span></a></li>';
+        }).join('') + '</ul>';
+      });
+      list.innerHTML = html || '<p class="muted">No matching stories.</p>';
+    }
+    inp.oninput = draw; draw();
+  }
+  function openStory(id) {
+    var s = GUIDE.stories.filter(function (x) { return x.id === id; })[0];
+    if (!s) return storiesPage();
+    lesson(s.lesson);
+    setTimeout(function () { var el = document.getElementById(id); if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 90); }, 60);
+  }
+
   function glossaryPage() {
     setPage('page-tool'); renderSidebar(null);
     var w = h('div', 'tool-page', main);
@@ -551,6 +586,8 @@
     if ((m = /^#\/gym(?:\/(.+))?$/.exec(hsh))) return gym(m[1] ? decodeURIComponent(m[1]) : null);
     if ((m = /^#\/explorer(?:\/(.+))?$/.exec(hsh))) return explorerPage(m[1] ? decodeURIComponent(m[1]) : '');
     if ((m = /^#\/analysis(?:\/(.+))?$/.exec(hsh))) return analysisPage(m[1] ? decodeURIComponent(m[1]) : null);
+    if (hsh === '#/stories') return storiesPage();
+    if ((m = /^#\/stories\/(.+)$/.exec(hsh))) return openStory(decodeURIComponent(m[1]));
     if (hsh === '#/glossary') return glossaryPage();
     if (hsh === '#/progress') return progressPage();
     return home();

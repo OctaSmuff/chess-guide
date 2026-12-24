@@ -136,6 +136,15 @@ by: chess proverb
 Passed pawns must be pushed.
 :::
 
+::: story
+title: Rook to f2
+dateline: Singapore · 2024
+
+After thirteen games the 2024 world championship between **Ding Liren** and **Gukesh Dommaraju** was level, and the fourteenth was heading for a draw. Then, on move 55, Ding offered a trade of rooks.
+
+He had overlooked that the bishops would come off as well, and that the pawn ending was lost. Gukesh saw it, and a few moves later Ding resigned. Gukesh was eighteen, the youngest undisputed champion in history.
+:::
+
 ::: key
 A passed pawn has no enemy pawns ahead of it or beside it. Push it, support it and use it to tie down the enemy. Against a passed pawn, blockade it, ideally with a knight.
 :::

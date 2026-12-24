@@ -413,6 +413,12 @@ h3{font:600 23px/1.25 var(--display);margin:1.5em 0 .4em}
 .rh-lives{color:var(--red);letter-spacing:3px}
 .rh-lives i{color:var(--line-2);font-style:normal}
 .gl-search{width:100%;max-width:520px;font:16px var(--ui);padding:10px 14px;border:1px solid var(--line-2);border-radius:11px;background:var(--paper);color:var(--ink);margin:8px 0 20px}
+.st-mod{font:650 21px/1.3 var(--display);margin:30px 0 8px}
+.st-items{list-style:none;margin:0;padding:0;max-width:46em}
+.st-items li{border-top:1px solid var(--line)}
+.st-items a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 18px;padding:11px 2px;color:var(--ink);text-decoration:none}
+.st-items a:hover b{text-decoration:underline}
+.st-items span{color:var(--ink-2);font-size:15px}
 .gl-list{max-width:46em}
 .gl-list dt{font:700 18px var(--display);margin-top:16px}
 .gl-list dd{margin:2px 0 0;color:var(--ink-2)}
