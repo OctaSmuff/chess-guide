@@ -46,6 +46,7 @@ Every board is live: drag or click pieces, right-click and drag to draw arrows, 
 | `src/shell.html` | The page template the build fills in. |
 | `tools/build.py` | Builds `src/` into `index.html` and `tools/out/guide.json`. |
 | `tools/verify.js` | Replays every position, move, game, puzzle and opening line through the engine. |
+| `tools/legal.js` | Used by `verify.js`: could this position come up in a real game? Checks the side not to move is not in check, piece counts, pawn captures, castling rights, and that a legal last move exists. |
 | `tools/gen_bank.js` | Generates the gym bank from the lesson puzzles (colours reversed, and mirror images of the mates). |
 | `tools/fetch_puzzles.py` | Fetches the Lichess puzzles by theme and difficulty. |
 | `tools/gen_lichess.py` | Picks the ladders and the Lichess part of the gym bank, spread over themes and ratings. |
@@ -106,7 +107,7 @@ python tests/test_guide.py
 
 - `build.py` prints a summary and fails on malformed blocks.
 - `gen_bank.js` regenerates the gym bank whenever lesson puzzles change (then build again).
-- `verify.js` fails on any illegal move, invalid FEN, claimed mate that is not mate, or mate puzzle whose first move does not force mate. It warns when the engine prefers a different first move. Engine results are cached in `tools/out/verify-cache.json`; `--fresh` ignores the cache. Puzzles taken from famous games carry the theme `famous-game`: they keep the move that was played, even where the built-in engine (searching only a second or two) prefers another.
+- `verify.js` fails on any illegal move, invalid FEN, position that could not come up in a game (see `tools/legal.js`), claimed mate that is not mate, or mate puzzle whose first move does not force mate. It warns when the engine prefers a different first move. Engine results are cached in `tools/out/verify-cache.json`; `--fresh` ignores the cache. Puzzles taken from famous games carry the theme `famous-game`: they keep the move that was played, even where the built-in engine (searching only a second or two) prefers another.
 - Puzzles from Lichess have already been checked by Stockfish there, so `verify.js` repeats only the legality, the final mate and short mate searches for them.
 - To split slow runs: `node tools/verify.js --shard=1/3` (then once without), and `python tests/test_guide.py --only lessons --part 1/3`.
 - `test_guide.py` opens every lesson in Chromium and checks that each interactive element mounts, then exercises puzzles, guess mode, play against the engine, the explorer, the analysis board, the gym and progress saving. Requires `pip install playwright` and `python -m playwright install chromium`.

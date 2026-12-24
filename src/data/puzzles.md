@@ -42,7 +42,7 @@ goal: White to move: mate in 1
 
 ::: puzzle
 id: gym-f-m02-rules-checkmate-p3
-fen: q7/8/8/8/8/6k1/8/7K b - - 0 1
+fen: 8/q7/8/8/8/6k1/8/7K b - - 0 1
 solution: Qa1#
 mate: 1
 rating: 500
@@ -52,7 +52,7 @@ goal: Black to move: mate in 1
 
 ::: puzzle
 id: gym-m-m02-rules-checkmate-p3
-fen: k7/8/1K6/8/8/8/8/7Q w - - 0 1
+fen: k7/8/1K6/8/8/8/7Q/8 w - - 0 1
 solution: Qh8#
 mate: 1
 rating: 500
@@ -92,8 +92,8 @@ goal: Black to move: mate in 1
 
 ::: puzzle
 id: gym-f-m02-rules-stalemate-p1
-fen: 8/8/8/8/8/5qk1/8/7K b - - 0 1
-solution: Qf1#
+fen: 8/8/8/8/8/4q1k1/8/7K b - - 0 1
+solution: Qe1#
 mate: 1
 rating: 550
 themes: mate-in-1 stalemate
@@ -102,8 +102,8 @@ goal: Black to move: mate in 1
 
 ::: puzzle
 id: gym-m-m02-rules-stalemate-p1
-fen: k7/8/1KQ5/8/8/8/8/8 w - - 0 1
-solution: Qc8#
+fen: k7/8/1K1Q4/8/8/8/8/8 w - - 0 1
+solution: Qd8#
 mate: 1
 rating: 550
 themes: mate-in-1 stalemate

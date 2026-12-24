@@ -398,7 +398,7 @@ Ask before you force:
 - **Does it end the tension on good terms?** The side that releases tension usually gives the other side the better structure.
 
 ::: quiz
-fen: r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P1b1/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 1
+fen: r2q1rk1/ppp2ppp/2np1n2/2b1p3/2B1P1b1/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 1
 q: White can play Bxf7+ here. After ...Rxf7, what has White gained?
 + Almost nothing: a bishop has gone for a pawn, and there is no follow-up
 - A winning attack, because the king has moved

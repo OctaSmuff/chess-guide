@@ -170,8 +170,9 @@ The standard method, sometimes called **Delétang's triangles** after the French
 3. Mate in the bishop's corner.
 
 ::: view
-fen: 7k/8/5KN1/8/8/8/8/4B3 w - - 0 1
-caption: A typical mating picture: the king in the corner of the bishop's colour... here h8 is a dark square and White's bishop is dark-squared. The bishop will check on the long diagonal; the knight and king cover the rest.
+fen: 7k/8/6KN/4B3/8/8/8/8 b - - 0 1
+arrows: e5h8:red
+caption: Checkmate in the right corner. h8 is a dark square and White's bishop runs on dark squares, so it can give the final check. The king covers g7 and h7, and the knight covers g8.
 :::
 
 ::: play

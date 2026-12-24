@@ -83,7 +83,7 @@ The rook on h7 cuts off the 7th rank, so the king has nowhere to go when the oth
 :::
 
 ::: puzzle
-fen: 7k/8/6K1/8/8/8/8/Q7 w - - 0 1
+fen: 7k/8/6K1/8/8/8/Q7/8 w - - 0 1
 solution: Qa8#
 mate: 1
 rating: 500
@@ -91,7 +91,7 @@ themes: mate-in-1
 goal: White to move: mate in 1
 hint: The white king already takes away g7 and h7.
 
-Qa8 checks along the back rank, and the white king covers g7 and h7. **Qg7** is also mate: the queen is protected by the king, so the black king cannot take it.
+Qa8 checks along the back rank, so g8 is no escape, and the white king covers g7 and h7. The queen does the checking from far away, where the black king cannot touch it.
 :::
 
 ::: puzzle
@@ -146,15 +146,15 @@ caption: Black to move. The king is not in check, but every square around it is 
 Stalemate is the defender's last hope. When you are winning, especially with a queen against a lone king, always ask before each move: *after this, will my opponent have any legal move?*
 
 ::: puzzle
-fen: 7k/8/5QK1/8/8/8/8/8 w - - 0 1
-solution: Qf8#
+fen: 7k/8/4Q1K1/8/8/8/8/8 w - - 0 1
+solution: Qe8#
 mate: 1
 rating: 550
 themes: mate-in-1 stalemate
 goal: White to move: mate in 1
 hint: Some queen moves take away every square without giving check. That is stalemate. Give check.
 
-Qf8, Qd8 and Qg7 all mate. But **Qf7??** would be stalemate: the king on h8 would have no moves and no check. One square makes the difference between a win and a draw.
+Qe8 and Qc8 both mate. But **Qf7??** would be stalemate: the king on h8 would have no moves and no check. One square makes the difference between a win and a draw.
 :::
 
 ::: quiz

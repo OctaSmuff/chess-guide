@@ -114,14 +114,14 @@ def t_puzzle(browser, url):
     }""")
     check("wrong move refused", "Not" in r2, r2)
     # mate puzzle accepts an alternative mate
-    page.evaluate("location.hash = '#/lesson/m02-rules/checkmate'")
+    page.evaluate("location.hash = '#/lesson/m02-rules/stalemate'")
     page.wait_for_selector(".cw-puzzle .cb-board")
     r3 = page.evaluate("""async () => {
-        const pz = document.querySelectorAll('.cw-puzzle')[2]; pz.scrollIntoView();
-        __click(pz, 'a1'); __click(pz, 'g7'); await new Promise(r => setTimeout(r, 400));
+        const pz = document.querySelectorAll('.cw-puzzle')[0]; pz.scrollIntoView();
+        __click(pz, 'e6'); __click(pz, 'c8'); await new Promise(r => setTimeout(r, 400));
         return pz.querySelector('.cw-status').textContent;
     }""")
-    check("alternative mate (Qg7#) accepted", "Solved" in r3, r3)
+    check("alternative mate (Qc8#) accepted", "Solved" in r3, r3)
     page.screenshot(path=str(SHOTS / "02-puzzle.png"))
     check("puzzle: no console errors", not errors, errors[:3])
     ctx.close()
@@ -230,7 +230,8 @@ def t_stories(browser, url):
     check("story search", page.locator(".st-items a").count() == 1, page.locator(".st-items a").count())
     page.click(".st-items a")
     page.wait_for_function("document.querySelector('.les-body') && window.scrollY > 0")
-    page.wait_for_timeout(300)
+    # the page scrolls smoothly: measure once it has stopped
+    page.wait_for_function("""() => { const y = window.scrollY, same = y === window.__y; window.__y = y; return same; }""", polling=300)
     box = page.locator("#story-consulting-an-orangutan").bounding_box()
     check("a story link opens at the story", box and 0 <= box["y"] < 300, box)
     check("stories: no console errors", not errors, errors[:3])

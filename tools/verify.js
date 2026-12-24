@@ -7,6 +7,7 @@
 const fs = require('fs');
 const path = require('path');
 const { Chess, validateFen } = require('../src/scripts/chess-core.js');
+const { whyImpossible } = require('./legal.js');
 
 const OUT = path.join(__dirname, 'out');
 const data = JSON.parse(fs.readFileSync(path.join(OUT, 'guide.json'), 'utf8'));
@@ -22,7 +23,8 @@ const saveTo = shards > 1 ? path.join(OUT, 'verify-cache-' + shard + '.json') : 
 if (shards > 1 && fs.existsSync(saveTo)) Object.assign(cache, JSON.parse(fs.readFileSync(saveTo, 'utf8')));
 let widgetNo = 0;
 const errors = [], warnings = [], info = [];
-let lichess = 0;
+let lichess = 0, reachable = 0;
+const DRILLS = ['quest', 'attacks', 'recall', 'squares']; // boards that are not meant to be game positions
 const SQ = /^[a-h][1-8]$/;
 
 function strip(s) { return String(s).replace(/[+#!?=]/g, '').replace(/0/g, 'O'); }
@@ -85,6 +87,11 @@ for (const w of data.widgets) {
   if (shards > 1 && widgetNo++ % shards !== shard - 1) continue;
   if (engineChecks && engineChecks % 10 === 0) fs.writeFileSync(saveTo, JSON.stringify(cache));
   try {
+    // a board shown as a game position has to be one that a game could reach
+    if (c.fen && !c.lenient && !DRILLS.includes(w.type) && /K/.test(c.fen.split(' ')[0]) && /k/.test(c.fen.split(' ')[0])) {
+      reachable++;
+      whyImpossible(c.fen).forEach(r => errors.push(where + ': impossible position, ' + r + '  fen ' + c.fen));
+    }
     if (w.type === 'view') {
       const g = mk(c.fen, c.lenient); if (c.moves) play(g, c.moves, where);
       (c.arrows || []).forEach(a => { if (!/^[a-h][1-8][a-h][1-8](:\w+)?$/.test(a)) errors.push(where + ': bad arrow ' + a); });
@@ -182,7 +189,7 @@ for (const o of data.openings) {
 }
 
 fs.writeFileSync(saveTo, JSON.stringify(cache));
-console.log('checked ' + data.widgets.length + ' elements and ' + data.openings.length + ' openings (' + engineChecks + ' new engine checks, ' + lichess + ' puzzles already checked by Lichess)');
+console.log('checked ' + data.widgets.length + ' elements and ' + data.openings.length + ' openings (' + engineChecks + ' new engine checks, ' + lichess + ' puzzles already checked by Lichess, ' + reachable + ' boards could occur in a game or are listed below)');
 if (process.argv.includes('--info')) info.forEach(x => console.log('info  ' + x));
 warnings.forEach(x => console.log('WARN  ' + x));
 errors.forEach(x => console.log('ERROR ' + x));
