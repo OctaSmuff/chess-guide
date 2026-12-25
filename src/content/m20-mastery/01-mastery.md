@@ -188,7 +188,7 @@ fen: 3r1rk1/pp2bpp1/4pn1p/q1p1N2P/3P1B2/8/PPP1QPP1/1K1R3R w - - 0 18
 solution: Ng6
 rating: 2100
 themes: sacrifice attack famous-game
-goal: White to move and attack
+goal: White to move: find the sacrifice that breaks open the king
 id: exam-carlsen-ng6
 hint: Black's king is shielded by the f7 and g7 pawns. A knight sacrifice opens the f-file and the e6 square.
 
@@ -210,9 +210,10 @@ hint: The knight on f6 is Black's last defender.
 ::: puzzle
 fen: 5rk1/pp4pp/4p3/2R3Q1/3n4/2q4r/P1P2PPP/5RK1 b - - 1 23
 solution: Qg3
+also: Qb4 Qa3 Qe3 Qb2
 rating: 1800
 themes: queen-sacrifice famous-game
-goal: Black to move and win
+goal: Black to move: Black is winning already. Find the knockout blow
 id: exam-marshall
 :::
 
@@ -223,11 +224,14 @@ rating: 1800
 themes: endgame-study draw
 goal: White to move and draw
 id: exam-reti
+tb: draw
 :::
 
 ::: puzzle
 fen: 8/8/1KP5/3r4/8/8/8/k7 w - - 0 1
 solution: c7 Rd6+ Kb5 Rd5+ Kb4 Rd4+ Kb3 Rd3+ Kc2 Rd4 c8=R Ra4 Kb3
+also: Kb6@3 Kc3@4 Kb5@4 Kb3@6 Kc3@6
+tb: win
 rating: 2000
 themes: endgame-study underpromotion
 goal: White to move and win

@@ -141,7 +141,8 @@ goal: White to move and win material
 id: gym-f-m03-first-wins-safe-attacked-and-hanging-pieces-p4
 fen: rnb1k1nr/pppp1ppp/5q2/2b1p3/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 3 3
 solution: Nf3
-alts: Qf3 Qe2 Nh3
+alts: Qf3 Qe2 Nh3 f4
+also: f3 d4
 rating: 600
 themes: defence
 goal: White to move: stop the threat
@@ -151,6 +152,7 @@ goal: White to move: stop the threat
 id: gym-f-m03-first-wins-how-to-choose-a-move-p1
 fen: r2qk2r/ppp2ppp/8/8/1n4Q1/8/PP3PPP/R3K2R b KQkq - 0 1
 solution: Nc2+ Ke2 Nxa1
+also: Qe7+@2 Nd4+@2
 rating: 700
 themes: fork
 goal: Black to move and win material
@@ -163,7 +165,7 @@ solution: Ra1#
 mate: 1
 rating: 550
 themes: mate-in-1 back-rank
-goal: Black to move
+goal: Black to move: find the best move
 :::
 
 ::: puzzle
@@ -173,7 +175,7 @@ solution: Rh8#
 mate: 1
 rating: 550
 themes: mate-in-1 back-rank
-goal: White to move
+goal: White to move: find the best move
 :::
 
 ::: puzzle
@@ -189,6 +191,7 @@ goal: Black to move and win material
 id: gym-f-m05-tactics-1-the-fork-p2
 fen: r1bqkbnr/pp3ppp/2n5/3pp3/8/2NB1N2/PPP2PPP/R1BQK2R b KQkq - 0 7
 solution: e4
+also: Nge7 Bb4 Nf6 d4 Be7
 rating: 800
 themes: fork pawn-fork
 goal: Black to move and win material
@@ -207,6 +210,7 @@ goal: Black to move and win
 id: gym-f-m05-tactics-1-the-fork-p4
 fen: r2qk2r/ppp2ppp/8/8/1n4Q1/8/PP3PPP/R3K2R b KQkq - 0 1
 solution: Nc2+ Ke2 Nxa1
+also: Qe7+@2 Nd4+@2
 rating: 700
 themes: fork knight-fork
 goal: Black to move and win material
@@ -216,6 +220,7 @@ goal: Black to move and win material
 id: gym-f-m05-tactics-1-the-pin-p1
 fen: 2r2rk1/p3bppp/1p6/8/3Q4/8/PP4PP/5RK1 b - - 0 1
 solution: Bc5 Qxc5 bxc5
+alts: Rxc5@2
 rating: 800
 themes: pin
 goal: Black to move and win material
@@ -312,7 +317,7 @@ solution: Qxf2#
 mate: 1
 rating: 500
 themes: mate-in-1 f7
-goal: Black to move
+goal: Black to move: find the best move
 :::
 
 ::: puzzle
@@ -321,7 +326,7 @@ fen: 1r1q2k1/1Q3ppp/8/8/8/8/5PPP/2R3K1 b - - 0 1
 solution: Rxb7
 rating: 450
 themes: hanging-piece
-goal: Black to move
+goal: Black to move and win material
 :::
 
 ::: puzzle
@@ -331,7 +336,7 @@ solution: Rxe1#
 mate: 1
 rating: 500
 themes: mate-in-1 back-rank
-goal: Black to move
+goal: Black to move: find the best move
 :::
 
 ::: puzzle
@@ -341,7 +346,7 @@ solution: Rxd8#
 mate: 1
 rating: 500
 themes: mate-in-1 back-rank
-goal: White to move
+goal: White to move: find the best move
 :::
 
 ::: puzzle
@@ -541,7 +546,7 @@ solution: Rd1#
 mate: 1
 rating: 450
 themes: back-rank mate-in-1
-goal: Black to move
+goal: Black to move: find the best move
 :::
 
 ::: puzzle
@@ -551,7 +556,7 @@ solution: Re8#
 mate: 1
 rating: 450
 themes: back-rank mate-in-1
-goal: White to move
+goal: White to move: find the best move
 :::
 
 ::: puzzle
@@ -561,7 +566,7 @@ solution: Qg2#
 mate: 1
 rating: 700
 themes: lolli-mate mate-in-1
-goal: Black to move
+goal: Black to move: find the best move
 :::
 
 ::: puzzle
@@ -571,7 +576,7 @@ solution: Qb7#
 mate: 1
 rating: 700
 themes: lolli-mate mate-in-1
-goal: White to move
+goal: White to move: find the best move
 :::
 
 ::: puzzle
@@ -581,7 +586,7 @@ solution: Qxc3+ bxc3 Ba3#
 mate: 2
 rating: 1300
 themes: boden-mate mate-in-2
-goal: Black to move
+goal: Black to move: find the best move
 :::
 
 ::: puzzle
@@ -591,7 +596,7 @@ solution: Qxh2+ Kxh2 Rh6#
 mate: 2
 rating: 1300
 themes: anastasia-mate mate-in-2
-goal: Black to move
+goal: Black to move: find the best move
 :::
 
 ::: puzzle
@@ -601,7 +606,7 @@ solution: Qxa7+ Kxa7 Ra3#
 mate: 2
 rating: 1300
 themes: anastasia-mate mate-in-2
-goal: White to move
+goal: White to move: find the best move
 :::
 
 ::: puzzle
@@ -635,6 +640,7 @@ goal: Black to move and win material
 id: gym-f-m07-tactics-2-trapped-pieces-p1
 fen: 6k1/5pp1/7p/8/8/8/bPP2PPP/2KR4 w - - 0 1
 solution: b3
+alts: Rd8+
 rating: 1000
 themes: trapped-piece
 goal: White to move and win material
@@ -881,7 +887,7 @@ goal: Black to move and draw
 id: gym-f-m22-mad-rook
 fen: k7/P1R5/1K6/8/8/8/8/7r b - - 0 1
 solution: Rb1+ Kc6 Rb6+
-alts: Rh6+ Rh8 Rc1
+alts: Rh6+ Rh8 Rc1 Rb7@2 Rb4@2 Rb3@2 Rb2@2 Ra1@2 Rc1+@2 Rd1@2 Re1@2 Rf1@2 Rg1@2 Rh1@2
 rating: 1400
 themes: saving-the-game stalemate
 tb: draw
@@ -921,8 +927,10 @@ goal: Black to move and draw
 id: gym-f-m17-endgame-pieces-the-saavedra-position-p1
 fen: K7/8/8/8/3R4/1kp5/8/8 b - - 0 1
 solution: c2 Rd3+ Kb4 Rd4+ Kb5 Rd5+ Kb6 Rd6+ Kc7 Rd5 c1=R Ra5 Kb6
+also: Kb3@3 Kc6@4 Kb4@4 Kb6@6 Kc6@6
 rating: 2000
 themes: endgame-study underpromotion rook-endgame
+tb: win
 goal: Black to move and win
 :::
 
@@ -951,10 +959,11 @@ goal: White to move and draw
 id: gym-f-m26-philidor
 fen: 8/8/8/8/q7/2k5/1R6/1K6 b - - 0 1
 solution: Qe4+ Ka2 Qa8+ Kb1 Qa4
+also: Qd4 Qd1+ Qg4 Qa5 Kd3 Qe8 Qf4 Qa8 Qd7 Qa6 Qh4 Kc4 Qa7 Kd4 Qa3 Qe6+@2 Qd5+@2 Qe5@2 Qc4+@2 Qd4@2 Qa4+@2 Kc4@2 Qf5@2 Qe8@2 Qg6@2 Qe7@2 Qe1@2 Qf4@2 Qh1@2 Kd3@2 Qh7@2 Qc6@2 Qg4@2 Qh4@2 Qh1+@3 Qe4+@3 Qh8@3 Qd5@3 Qa5@3 Qe8@3 Kd3@3 Qd8@3 Qg8@3 Qa6@3 Qf3@3 Qf8@3 Qa7@3 Kc4@3 Kd4@3 Qa3@3
 rating: 2100
 themes: queen-endgame zugzwang
 tb: win
-goal: Black to move: hand the move to White
+goal: Black to move: in three moves, reach this same position with White to move
 :::
 
 ::: puzzle
@@ -985,6 +994,7 @@ fen: 8/8/8/8/7P/K1p5/8/7k b - - 0 1
 solution: Kg2
 rating: 1800
 themes: endgame-study draw
+tb: draw
 goal: Black to move and draw
 :::
 
@@ -992,7 +1002,9 @@ goal: Black to move and draw
 id: gym-f-exam-saavedra
 fen: K7/8/8/8/3R4/1kp5/8/8 b - - 0 1
 solution: c2 Rd3+ Kb4 Rd4+ Kb5 Rd5+ Kb6 Rd6+ Kc7 Rd5 c1=R Ra5 Kb6
+also: Kb3@3 Kc6@4 Kb4@4 Kb6@6 Kc6@6
 rating: 2000
 themes: endgame-study underpromotion
+tb: win
 goal: Black to move and win
 :::

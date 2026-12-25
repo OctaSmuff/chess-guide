@@ -378,12 +378,25 @@
     function say(html, kind) { status.innerHTML = html; status.className = 'cw-status' + (kind ? ' ' + kind : ''); }
     function remaining() { return (cfg.mate || 0) - userMoves; }
 
+    // is this move in cfg.alts / cfg.also for the solver's current turn? ('Rxc4@2' = at the second move)
+    function listed(list, san) {
+      var turnNo = Math.floor(ply / 2) + 1;
+      return !dynamic && !!list && list.some(function (a) { var p = a.split('@'); return (+p[1] || 1) === turnNo && sameMove(p[0], san); });
+    }
+    function missText() {
+      var th = cfg.themes || [], has = function (t) { return th.indexOf(t) >= 0; };
+      if (ply > 0) return 'Not the follow-up. What did your last move make possible?';
+      if (has('defence')) return 'Not quite. What is your opponent attacking, and does your move deal with it?';
+      if (/draw|hold/i.test(cfg.goal || '')) return 'Not quite. Look for the move that saves the game.';
+      return 'Not quite. Look again: checks, captures and threats first.';
+    }
+
     function onMove(mo) {
       if (finished || busy) return false;
       var expected = dynamic ? null : sol[ply];
       var ok = false, altDone = false;
       if (expected && sameMove(mo.san, expected)) ok = true;
-      else if (ply === 0 && cfg.alts && cfg.alts.some(function (a) { return sameMove(a, mo.san); })) { ok = true; altDone = true; }
+      else if (listed(cfg.alts, mo.san)) { ok = true; altDone = true; }
       else if (cfg.mate) {
         var t = new Chess(game.fen());
         t.move(mo.san);
@@ -399,11 +412,15 @@
           if (good) { ok = true; dynamic = true; }
         }
       }
+      if (!ok && listed(cfg.also, mo.san)) {
+        say('<b>' + mo.san + '</b> is playable too, but this puzzle is after a different move. No miss counted. Try again.', '');
+        return false;
+      }
       if (!ok) {
         mistakes++;
         Sound.bad();
         board.flash(mo.to, 'bad');
-        say(cfg.mate && new Chess(game.fen()).move(mo.san) ? 'Not that one: it lets the king escape. Try again.' : 'Not quite. Look again: checks, captures and threats first.', 'bad');
+        say(cfg.mate && new Chess(game.fen()).move(mo.san) ? 'Not that one: it lets the king escape. Try again.' : missText(), 'bad');
         if (opts.rush) { finish(false); }
         return false;
       }

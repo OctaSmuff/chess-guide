@@ -110,12 +110,13 @@ Sometimes a piece is not attacked but has **no safe squares** to go to. Then a s
 ::: puzzle
 fen: 2kr4/Bpp2ppp/8/8/8/7P/5PP1/6K1 b - - 0 1
 solution: b6
+alts: Rd1+
 rating: 1000
 themes: trapped-piece
 goal: Black to move and win material
 hint: The bishop on a7 has only two ways out.
 
-The bishop has just taken a pawn on a7. **...b6!** shuts the door: the b6 pawn is protected by c7, and b8 is covered by the king. Next comes ...Kb7, and the bishop is lost.
+The bishop has just taken a pawn on a7. **...b6!** shuts the door: the b6 pawn is protected by c7, and b8 is covered by the king. Next comes ...Kb7, and the bishop is lost. Starting with 1...Rd1+ 2.Kh2 and only then 2...b6 works as well.
 :::
 
 ::: view
@@ -166,9 +167,10 @@ The story, told by Marshall himself, is that the spectators were so delighted th
 ::: puzzle
 fen: 5rk1/pp4pp/4p3/2R3Q1/3n4/2q4r/P1P2PPP/5RK1 b - - 1 23
 solution: Qg3
+also: Qb4 Qa3 Qe3 Qb2
 rating: 1800
 themes: queen-sacrifice interference famous-game
-goal: Black to move and win
+goal: Black to move: Black is winning already. Find the knockout blow
 hint: Your queen can go to a square where it is attacked three times. Can White afford to take it?
 
 **23...Qg3!!** If 24.hxg3, Ne2# (the knight mates, the rook on h3 covers the h-file). If 24.fxg3, Ne2+ 25.Kh1 Rxf1#. If 24.Qxg3, Ne2+ 25.Kh1 Nxg3+ and Black wins a piece. Levitsky resigned on the spot.

@@ -105,14 +105,15 @@ History has a sense of humour. The move he condemned is now called the *Damiano 
 
 ::: puzzle
 fen: rnbqkbnr/pppp1ppp/8/4p3/4P3/5Q2/PPPP1PPP/RNB1KBNR b KQkq - 1 2
-solution: Nc6
-alts: Nf6 d6
+solution: Nf6
+alts: Nc6 Bc5 Be7
+also: d6 d5 c6 Bb4 Bd6 Ne7
 rating: 700
 themes: development opening
-goal: Black to move: develop with tempo
-hint: Defend e5 while bringing a piece into play.
+goal: Black to move: develop a piece to a good square
+hint: Which piece can come out and also stand in the white queen's way?
 
-White brought the queen out on move two. Black should just develop, defending e5 with ...Nc6. Later moves like ...Nd4 or ...d5 can hit the queen with gain of time.
+White brought the queen out on move two, to the square the g1 knight wanted. Black should simply develop. **Nf6** brings out a knight and blocks the queen's path to f7. ...Nc6, ...Bc5 and ...Be7 are good developing moves too. Later, moves such as ...Nd4 can hit the queen and gain time.
 :::
 
 ::: tip

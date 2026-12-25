@@ -210,7 +210,7 @@ solution: Rd8#
 mate: 1
 rating: 450
 themes: back-rank mate-in-1
-goal: White to move
+goal: White to move: find the best move
 :::
 
 ::: puzzle
@@ -219,7 +219,7 @@ solution: Qg7#
 mate: 1
 rating: 700
 themes: lolli-mate mate-in-1
-goal: White to move
+goal: White to move: find the best move
 id: m06-practice-lolli
 :::
 
@@ -229,7 +229,7 @@ solution: Qxc6+ bxc6 Ba6#
 mate: 2
 rating: 1300
 themes: boden-mate mate-in-2
-goal: White to move
+goal: White to move: find the best move
 id: m06-practice-boden
 :::
 
@@ -239,7 +239,7 @@ solution: Qxh7+ Kxh7 Rh3#
 mate: 2
 rating: 1300
 themes: anastasia-mate mate-in-2
-goal: White to move
+goal: White to move: find the best move
 id: m06-practice-anastasia
 :::
 ::: story

@@ -80,6 +80,39 @@ function questPar(fen) {
   return -1;
 }
 
+// Is another move as good as the one the puzzle asks for? Then it has to be in alts (accepted) or also (no miss counted).
+const listedAt = (c, no) => (c.alts || []).concat(c.also || []).filter(a => (+a.split('@')[1] || 1) === no).map(a => strip(a.split('@')[0]));
+function rivals(fen, sol) {
+  const key = 'rivals ' + fen + ' ' + sol;
+  if (cache[key]) return cache[key];
+  const side = new Chess(fen).turn() === 'w' ? 1 : -1;
+  const scored = new Chess(fen).moves().map(m => {
+    const san = m.san || m, h = new Chess(fen); h.move(san);
+    if (h.isCheckmate()) return [san, 9999];
+    if (h.isGameOver()) return [san, 0];
+    const r = h.think({ timeMs: 130, analyse: true });
+    return [san, r ? (r.mate ? Math.sign(r.mate) * side * 9000 : r.score * side) : 0];
+  });
+  engineChecks++;
+  const s = scored.find(x => strip(x[0]) === strip(sol))[1];
+  // when the solver is winning anyway, quiet moves always score close: only checks and captures are rivals then
+  return (cache[key] = scored.filter(x => strip(x[0]) !== strip(sol) && x[1] >= s - 60 && (Math.abs(s) < 250 || /[x+#]/.test(x[0]))).map(x => x[0]));
+}
+function checkRivals(c, where) {
+  const g = new Chess(c.fen);
+  c.solution.forEach((m, i) => {
+    if (i % 2 === 0) {
+      const no = i / 2 + 1, known = listedAt(c, no);
+      const legal = g.moves().map(x => strip(x.san || x));
+      known.forEach(a => { if (!legal.includes(a)) errors.push(where + ': listed move ' + a + '@' + no + ' is not legal'); });
+      // famous games ask for the move that was played; 'development' puzzles ask for a principle, and their lists name the developing moves
+      const skip = (c.themes || []).some(t => ['famous-game', 'rules', 'development'].includes(t));
+      if (!skip && !c.tb) rivals(g.fen(), m).filter(r => !known.includes(strip(r))).forEach(r => warnings.push(where + ': ' + r + ' at move ' + no + ' scores as well as ' + m + ': list it in alts or also  fen ' + g.fen()));
+    }
+    g.move(m);
+  });
+}
+
 let engineChecks = 0;
 for (const w of data.widgets) {
   const c = w.cfg, where = w.where + ' [' + w.type + (c.id ? ' ' + c.id : '') + ']';
@@ -112,6 +145,7 @@ for (const w of data.widgets) {
       // Here only legality, the mate and short mating searches are repeated.
       const fromLichess = /^lichess-/.test(c.id || '');
       play(g, c.solution, where);
+      if (!fromLichess && !c.mate && w.where !== 'gym') checkRivals(Object.assign({ tb: w.tb }, c), where);
       if (c.mate) {
         if (c.solution.length !== 2 * c.mate - 1) errors.push(where + ': mate in ' + c.mate + ' needs ' + (2 * c.mate - 1) + ' plies, has ' + c.solution.length);
         if (!g.isCheckmate()) errors.push(where + ': solution does not end in mate');
@@ -147,7 +181,7 @@ for (const w of data.widgets) {
         const historic = (c.themes || []).includes('famous-game');
         if (w.tb) info.push(where + ': endgame verdict is checked by tools/tablebase.js');
         else if (historic) info.push(where + ': historic move ' + c.solution[0] + ' (engine at this depth prefers ' + k.best + ')');
-        else if (strip(k.best) !== strip(c.solution[0]) && !(c.alts || []).some(a => strip(a) === strip(k.best)))
+        else if (strip(k.best) !== strip(c.solution[0]) && !listedAt(c, 1).includes(strip(k.best)))
           warnings.push(where + ': engine prefers ' + k.best + ' (' + k.bestScore + ') over ' + c.solution[0] + ' (' + k.solScore + ')  fen ' + c.fen);
         if (!solOk && !drawGoal && !historic && !w.tb) warnings.push(where + ': solution ' + c.solution[0] + ' only scores ' + k.solScore + ' for the solver  fen ' + c.fen);
       }

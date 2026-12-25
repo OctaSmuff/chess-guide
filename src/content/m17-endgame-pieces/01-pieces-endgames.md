@@ -206,6 +206,8 @@ The position has been called the most famous endgame study ever. Saavedra never 
 ::: puzzle
 fen: 8/8/1KP5/3r4/8/8/8/k7 w - - 0 1
 solution: c7 Rd6+ Kb5 Rd5+ Kb4 Rd4+ Kb3 Rd3+ Kc2 Rd4 c8=R Ra4 Kb3
+also: Kb6@3 Kc3@4 Kb5@4 Kb3@6 Kc3@6
+tb: win
 rating: 2000
 themes: endgame-study underpromotion rook-endgame
 goal: White to move and win

@@ -53,6 +53,7 @@ hint: Which square is a knight's move from both the king and the queen?
 ::: puzzle
 fen: r1bqk2r/ppp2ppp/2nb1n2/8/3PP3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 7
 solution: e5
+also: Nge2 Bb5 Nf3 d5 Be2
 rating: 800
 themes: fork pawn-fork
 goal: White to move and win material
@@ -75,6 +76,7 @@ hint: Find a check that also attacks the rook.
 ::: puzzle
 fen: r3k2r/pp3ppp/8/1N4q1/8/8/PPP2PPP/R2QK2R w KQkq - 0 1
 solution: Nc7+ Ke7 Nxa8
+also: Qe2+@2 Nd5+@2
 rating: 700
 themes: fork knight-fork
 goal: White to move and win material
@@ -120,6 +122,7 @@ The way to exploit a pin is to **attack the pinned piece again**, especially wit
 ::: puzzle
 fen: 5rk1/pp4pp/8/3q4/8/1P6/P3BPPP/2R2RK1 w - - 0 1
 solution: Bc4 Qxc4 bxc4
+alts: Rxc4@2
 rating: 800
 themes: pin
 goal: White to move and win material
@@ -320,7 +323,7 @@ solution: Qxf7#
 mate: 1
 rating: 500
 themes: mate-in-1 f7
-goal: White to move
+goal: White to move: find the best move
 :::
 
 ::: puzzle
@@ -328,7 +331,7 @@ fen: 2r3k1/5ppp/8/8/8/8/1q3PPP/1R1Q2K1 w - - 0 1
 solution: Rxb2
 rating: 450
 themes: hanging-piece
-goal: White to move
+goal: White to move and win material
 :::
 
 ::: puzzle
@@ -337,7 +340,7 @@ solution: Rxe8#
 mate: 1
 rating: 500
 themes: mate-in-1 back-rank
-goal: White to move
+goal: White to move: find the best move
 :::
 
 ::: story

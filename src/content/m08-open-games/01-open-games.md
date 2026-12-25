@@ -255,12 +255,13 @@ moves: 1. e4 e5 2. Nf3 Nf6 3. Nxe5 {White takes the pawn.} d6! {First kick the k
 ::: puzzle
 fen: rnbqkb1r/pppp1ppp/5n2/4N3/8/8/PPPPQPPP/RNB1KB1R w KQkq - 2 5
 solution: Nc6+
+also: Ng6+
 rating: 1100
 themes: discovered-check opening-trap
 goal: White to move and win material
 hint: Black copied White with 3...Nxe4?, and then retreated after 4.Qe2. What is lined up on the e-file?
 
-After 1.e4 e5 2.Nf3 Nf6 3.Nxe5 Nxe4? 4.Qe2 Nf6?? the knight on e5 moves with a **discovered check** from the queen: **5.Nc6+** attacks the black queen on d8 as well. Black must answer the check and loses the queen.
+After 1.e4 e5 2.Nf3 Nf6 3.Nxe5 Nxe4? 4.Qe2 Nf6?? the knight on e5 moves with a **discovered check** from the queen: **5.Nc6+** attacks the black queen on d8 as well. Black must answer the check and loses the queen. (5.Ng6+ is a discovered check too, but it wins only the rook on h8.)
 :::
 
 The **Philidor Defence**, **2...d6**, defends e5 solidly but blocks the f8 bishop. It was recommended by Philidor himself and is still used as a sturdy fortress.

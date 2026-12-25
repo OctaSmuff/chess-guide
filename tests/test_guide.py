@@ -123,6 +123,32 @@ def t_puzzle(browser, url):
     }""")
     check("alternative mate (Qc8#) accepted", "Solved" in r3, r3)
     page.screenshot(path=str(SHOTS / "02-puzzle.png"))
+    # several good answers: all accepted, playable ones cost nothing, blunders do
+    page.evaluate("location.hash = '#/lesson/m03-first-wins/four-move-traps-and-how-to-stop-them'")
+    page.wait_for_selector(".cw-puzzle .cb-board")
+    r4 = page.evaluate("""async () => {
+        const pz = [...document.querySelectorAll('.cw-puzzle')].find(x => /e5 pawn is attacked/.test(x.textContent)); pz.scrollIntoView();
+        const say = () => pz.querySelector('.cw-status').textContent, rest = () => new Promise(r => setTimeout(r, 500));
+        __click(pz, 'g8'); __click(pz, 'f6'); await rest(); const playable = say();
+        __click(pz, 'd7'); __click(pz, 'd6'); await rest(); const other = say();
+        [...pz.querySelectorAll('button')].find(b => /Retry/.test(b.textContent)).click(); await rest();
+        __click(pz, 'g7'); __click(pz, 'g6'); await rest();
+        return [playable, other, say()];
+    }""")
+    check("playable move costs no miss", "No miss counted" in r4[0], r4)
+    check("equally good move (d6) solves it cleanly", "Solved!" in r4[1], r4)
+    check("the blunder (g6) is refused", "Not quite" in r4[2], r4)
+    page.screenshot(path=str(SHOTS / "02b-several-answers.png"))
+    # an equally good move later in the line
+    page.evaluate("location.hash = '#/lesson/m05-tactics-1/the-pin'")
+    page.wait_for_selector(".cw-puzzle .cb-board")
+    r5 = page.evaluate("""async () => {
+        const pz = document.querySelectorAll('.cw-puzzle')[0]; pz.scrollIntoView();
+        __click(pz, 'e2'); __click(pz, 'c4'); await new Promise(r => setTimeout(r, 1500));
+        __click(pz, 'c1'); __click(pz, 'c4'); await new Promise(r => setTimeout(r, 500));
+        return pz.querySelector('.cw-status').textContent;
+    }""")
+    check("equally good second move (Rxc4) accepted", "Solved!" in r5, r5)
     check("puzzle: no console errors", not errors, errors[:3])
     ctx.close()
 

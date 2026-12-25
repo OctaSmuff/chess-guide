@@ -78,7 +78,7 @@ Block types:
 | --- | --- | --- |
 | `view` | A position with arrows and marks | `fen` (or `start`), `moves`, `arrows: e2e4 g1f3:red`, `marks: d5:green e5:red f7`, `heat`, `flip`, `small`, `lenient` |
 | `line` | Step through a game or line, with comments | `moves` (PGN-like, `{comments}`, `[[e2e4 d5:red]]` annotations), `title`, `white`, `black`, `event`, `guess: w\|b`, `guessFrom`, `fen`, `startAt` |
-| `puzzle` | Find the move(s) | `fen`, `solution`, `mate: N` (any mate in N is accepted), `alts`, `rating`, `themes`, `goal`, `hint`, `prompt`, `id`; or just `lichess: ID` to use a puzzle from the Lichess file |
+| `puzzle` | Find the move(s) | `fen`, `solution`, `mate: N` (any mate in N is accepted), `alts` (other right answers; `Rxc4@2` means at the solver's second move), `also` (playable, but not the point: no miss is counted), `rating`, `themes`, `goal`, `hint`, `prompt`, `id`; or just `lichess: ID` to use a puzzle from the Lichess file |
 | `tb: win\|draw\|loss` | Key for `view`, `puzzle` and `play`: the tablebase verdict for the side to move | checked by `tools/tablebase.js` |
 | `play` | Play a position out against the engine | `fen`, `side`, `goal: mate\|draw\|promote\|win`, `limit`, `level` (ms), `threshold`, `title`, `goaltext` |
 | `sandbox` | Free moves for both sides | `fen`, `prompt`, `arrows` |
@@ -109,6 +109,7 @@ python tests/test_guide.py
 - `gen_bank.js` regenerates the gym bank whenever lesson puzzles change (then build again).
 - `verify.js` fails on any illegal move, invalid FEN, position that could not come up in a game (see `tools/legal.js`), claimed mate that is not mate, or mate puzzle whose first move does not force mate. It warns when the engine prefers a different first move. Engine results are cached in `tools/out/verify-cache.json`; `--fresh` ignores the cache. Puzzles taken from famous games carry the theme `famous-game`: they keep the move that was played, even where the built-in engine (searching only a second or two) prefers another.
 - Puzzles from Lichess have already been checked by Stockfish there, so `verify.js` repeats only the legality, the final mate and short mate searches for them.
+- `verify.js` also scores every legal move in the lesson puzzles and warns when another one is as good as the solution but is not listed in `alts` or `also`. `tablebase.js` does the same for endings.
 - To split slow runs: `node tools/verify.js --shard=1/3` (then once without), and `python tests/test_guide.py --only lessons --part 1/3`.
 - `test_guide.py` opens every lesson in Chromium and checks that each interactive element mounts, then exercises puzzles, guess mode, play against the engine, the explorer, the analysis board, the gym and progress saving. Requires `pip install playwright` and `python -m playwright install chromium`.
 

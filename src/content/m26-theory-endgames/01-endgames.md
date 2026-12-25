@@ -313,9 +313,10 @@ caption: Philidor's position with Black to move. Any rook move loses the rook to
 ::: puzzle
 fen: 1k6/1r6/2K5/Q7/8/8/8/8 w - - 0 1
 solution: Qe5+ Ka7 Qa1+ Kb8 Qa5
+also: Qd5 Qd8+ Qg5 Qa4 Kd6 Qe1 Qf5 Qa1 Qd2 Qa3 Qh5 Kc5 Qa2 Kd5 Qa6 Qe3+@2 Qd4+@2 Qe4@2 Qc5+@2 Qd5@2 Qa5+@2 Kc5@2 Qf4@2 Qe1@2 Qg3@2 Qe2@2 Qe8@2 Qf5@2 Qh8@2 Kd6@2 Qh2@2 Qc3@2 Qg5@2 Qh5@2 Qh8+@3 Qe5+@3 Qh1@3 Qd4@3 Qa4@3 Qe1@3 Kd6@3 Qd1@3 Qg1@3 Qa3@3 Qf6@3 Qf1@3 Qa2@3 Kc5@3 Kd5@3 Qa6@3
 rating: 2100
 themes: queen-endgame zugzwang
-goal: White to move: hand the move to Black
+goal: White to move: in three moves, reach this same position with Black to move
 hint: You want this same position with Black to move. Walk the queen round a triangle, starting on e5.
 id: m26-philidor
 tb: win

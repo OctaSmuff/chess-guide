@@ -65,10 +65,13 @@ moves: 1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Nbd7 {This looks as if it leaves d5 w
 ::: puzzle
 fen: r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6
 solution: Nxd5 Bxd8 Bb4+ Qd2 Bxd2+ Kxd2 Kxd8
+alts: Kxd8@3
 rating: 1100
 themes: opening-trap pin
 goal: Black to move and win material
 hint: The pin on the f6 knight is not absolute. What happens if you ignore it?
+
+Black lets the queen go and gets it straight back, because White can only block the check with the queen. When the captures stop, Black has an extra piece. Taking on d8 first, 7...Kxd8, is just as good.
 :::
 
 ## The Englund Gambit Trap

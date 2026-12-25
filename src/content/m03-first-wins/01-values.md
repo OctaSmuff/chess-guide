@@ -100,13 +100,14 @@ White captured a pawn (1) and lost the knight (3) to the recapture. The count wa
 ::: puzzle
 fen: r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 3 3
 solution: Nf6
-alts: Qf6 Qe7 Nh6
+alts: Qf6 Qe7 Nh6 f5
+also: f6 d5
 rating: 600
 themes: defence
 goal: Black to move: stop the threat
 hint: What does White's queen threaten together with the bishop on c4?
 
-White threatens **Qxf7#**: queen and bishop both hit f7, which only the king defends. **Nf6** blocks the queen's path along the f-file and develops a piece. Qf6, Qe7 and Nh6 also defend, but Nf6 is the most natural.
+White threatens **Qxf7#**: queen and bishop both hit f7, which only the king defends. **Nf6** blocks the queen's path along the f-file and develops a piece. Qf6, Qe7, Nh6 and even f5 also stop the mate, but Nf6 is the most natural.
 :::
 
 ::: warn

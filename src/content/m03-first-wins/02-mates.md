@@ -147,12 +147,16 @@ moves: 1. e4 e5 2. Bc4 Nc6 3. Qh5 g6! {Blocks the queen's path to f7 and attacks
 ::: puzzle
 fen: rnbqkbnr/pppp1ppp/8/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR b KQkq - 1 2
 solution: Nc6
+alts: d6 Qe7 Qf6 Bd6
+also: Nf6
 rating: 650
 themes: defence opening
-goal: Black to move: meet the early queen
-hint: The queen on h5 attacks two things. One of them is undefended.
+goal: Black to move: your e5 pawn is attacked. Defend it
+hint: White threatens Qxe5+. Which moves protect e5? One of them also develops a knight.
 
-The queen attacks e5 (undefended) and f7 (defended by the king). **Nc6** protects e5 and develops. Do not play ...g6 yet: Qxe5+ would fork the king and the rook on h8. After Nc6, Black will meet Bc4 with ...g6 or ...Qe7.
+After 1.e4 e5 2.Qh5 the white queen attacks two pawns: f7, which your king defends, and e5, which nothing defends. So protect e5. **Nc6** is the most natural way, because it also develops a piece. **d6** is just as good, and ...Qe7, ...Qf6 and ...Bd6 hold the pawn too.
+
+The move to avoid is **...g6??** It attacks the queen, but Qxe5+ then checks the king and attacks the rook on h8 at the same time. Once e5 is protected, ...g6 becomes a good answer to Bc4.
 :::
 
 ::: warn
@@ -184,6 +188,7 @@ Try the routine on the positions below. Each one has a forcing solution.
 ::: puzzle
 fen: r3k2r/pp3ppp/8/1N4q1/8/8/PPP2PPP/R2QK2R w KQkq - 0 1
 solution: Nc7+ Ke7 Nxa8
+also: Qe2+@2 Nd5+@2
 rating: 700
 themes: fork
 goal: White to move and win material
@@ -198,7 +203,7 @@ solution: Ra8#
 mate: 1
 rating: 550
 themes: mate-in-1 back-rank
-goal: White to move
+goal: White to move: find the best move
 
 Checks first! **Ra8** is mate along Black's back rank. Black's rook on b2 went pawn-grabbing instead of guarding the 8th rank, and its own pawn on b7 stops it from coming back to block.
 :::

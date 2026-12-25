@@ -232,7 +232,7 @@ A rook doing this is called a **desperado rook**, or a *mad rook*. It gives chec
 ::: puzzle
 fen: 7R/8/8/8/8/1k6/p1r5/K7 w - - 0 1
 solution: Rb8+ Kc3 Rb3+
-alts: Rh3+ Rh1 Rc8
+alts: Rh3+ Rh1 Rc8 Rb2@2 Rb5@2 Rb6@2 Rb7@2 Ra8@2 Rc8+@2 Rd8@2 Re8@2 Rf8@2 Rg8@2 Rh8@2
 rating: 1400
 themes: saving-the-game stalemate
 goal: White to move and draw

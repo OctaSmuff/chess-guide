@@ -36,7 +36,7 @@ LEVELS = [
 
 KNOWN_KEYS = {
     "fen", "moves", "arrows", "marks", "caption", "flip", "heat", "title", "white", "black", "event", "result",
-    "guess", "guessfrom", "startat", "solution", "goal", "mate", "rating", "themes", "hint", "alts", "prompt",
+    "guess", "guessfrom", "startat", "solution", "goal", "mate", "rating", "themes", "hint", "alts", "also", "prompt",
     "side", "limit", "level", "threshold", "id", "seconds", "coords", "par", "guarded", "square", "q", "answer",
     "mode", "kicker", "by", "source", "random", "small", "lenient", "intro", "label", "dateline", "goaltext", "explain",
     "lichess", "tb",
@@ -363,8 +363,9 @@ def render_block(kind, header, lines, ctx):
         for k in ("goal", "hint", "prompt"):
             if k in cfg:
                 c[k] = inline(cfg[k])
-        if "alts" in cfg:
-            c["alts"] = split_list(cfg["alts"])
+        for k in ("alts", "also"):
+            if k in cfg:
+                c[k] = split_list(cfg[k])
         c["rating"] = int(cfg.get("rating", "1000"))
         c["themes"] = split_list(cfg.get("themes", ""))
         if body_html or cfg.get("explain"):
